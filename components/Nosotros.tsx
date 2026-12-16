@@ -1,0 +1,25 @@
+import { nosotros } from "@/lib/contenido";
+
+export function Nosotros() {
+  return (
+    <section className="band nos" id="nosotros" data-s="6">
+      <div className="in">
+        <h2 data-kin="">Quiénes somos</h2>
+        <div className="cols">
+          <div>
+            <p className="grande">{nosotros.frase}</p>
+            <p>{nosotros.texto}</p>
+          </div>
+          <ul>
+            {nosotros.principios.map((p) => (
+              <li key={p.titulo}>
+                <h3>{p.titulo}</h3>
+                <p>{p.texto}</p>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </section>
+  );
+}

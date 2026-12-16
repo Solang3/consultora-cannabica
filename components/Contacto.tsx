@@ -43,7 +43,8 @@ export function Contacto() {
           </b>
         </p>
         <p className="s">
-          Trabajamos con cultivos de cannabis autorizados: personas inscriptas en REPROCANN y organizaciones habilitadas.
+          Trabajamos con cultivos de cannabis autorizados: personas inscriptas en REPROCANN y organizaciones
+          habilitadas.
         </p>
       </div>
       <form onSubmit={enviar}>

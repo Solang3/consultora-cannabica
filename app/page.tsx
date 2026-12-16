@@ -1,7 +1,9 @@
 import { Capitulos } from "@/components/Capitulos";
 import { Contacto } from "@/components/Contacto";
+import { Nosotros } from "@/components/Nosotros";
 import { Planes } from "@/components/Planes";
 import { Sala } from "@/components/Sala";
+import { lema } from "@/lib/contenido";
 
 export default function Home() {
   return (
@@ -14,6 +16,7 @@ export default function Home() {
         <nav aria-label="Principal">
           <a href="#salas">Servicios</a>
           <a href="#laboratorio">Laboratorio</a>
+          <a href="#nosotros">Nosotros</a>
           <a href="#planes">Planes</a>
           <a href="#contacto">Contacto</a>
           {/* El texto y el estado de este botón los maneja lib/sala.js */}
@@ -30,8 +33,8 @@ export default function Home() {
               <br />a sala pro
             </h1>
             <p>
-              Armamos tu sala, planificamos tus ciclos y medimos tu cosecha con laboratorio portátil. Bajá y mirá cómo se
-              arma.
+              Armamos tu sala, planificamos tus ciclos y medimos tu cosecha con laboratorio portátil. Bajá y mirá cómo
+              se arma.
             </p>
             <a className="b" href="#planes">
               Ver planes
@@ -42,15 +45,16 @@ export default function Home() {
         <section className="noche" data-s="5">
           <div>
             <h2>
-              Doce horas
+              {lema.linea1}
               <br />
-              de oscuridad
+              {lema.linea2}
             </h2>
-            <p>La planta necesita la noche para florecer. Si hay que entrar, se entra con luz verde: movela por la sala.</p>
+            <p>{lema.bajada}</p>
           </div>
         </section>
+        <Nosotros />
         <Planes />
-        <section id="contacto" data-s="7">
+        <section id="contacto" data-s="8">
           <Contacto />
           <footer>
             <p className="k" data-kin="" aria-hidden="true">

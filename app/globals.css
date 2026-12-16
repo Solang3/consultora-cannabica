@@ -162,7 +162,7 @@ h1 {
   max-width: 27em;
   text-shadow: 0 0 16px #000;
 }
-@media (max-width: 760px) {
+@media (max-width: 900px) {
   nav a:not([href="#planes"]) {
     display: none;
   }
@@ -305,6 +305,48 @@ h1 {
 #planes .in {
   display: grid;
   gap: 44px;
+}
+.nos {
+  min-height: 150vh;
+  display: flex;
+  align-items: center;
+  background: linear-gradient(#0000, #000a 18%, #000a 82%, #0000);
+}
+.nos .in {
+  width: 100%;
+}
+.nos h2 {
+  font-size: clamp(30px, 7.6vw, 132px);
+  line-height: 0.9;
+  white-space: nowrap;
+}
+.cols {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr));
+  gap: 48px 96px;
+  margin-top: clamp(36px, 7vh, 80px);
+}
+.cols > div {
+  display: grid;
+  gap: 24px;
+  align-content: start;
+  font-size: 19px;
+}
+.grande {
+  font-size: clamp(27px, 2.9vw, 42px);
+  line-height: 1.12;
+  font-weight: 700;
+  text-wrap: balance;
+}
+.nos li {
+  border-top: 4px solid var(--g);
+  padding: 16px 0 28px;
+}
+.nos h3 {
+  font-size: 24px;
+  line-height: 1.2;
+  font-weight: 700;
+  margin-bottom: 4px;
 }
 .lead {
   max-width: 30em;

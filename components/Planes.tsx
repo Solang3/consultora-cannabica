@@ -14,7 +14,7 @@ function inclinar(e: PointerEvent<HTMLElement>) {
 
 export function Planes() {
   return (
-    <section className="band" id="planes" data-s="6">
+    <section className="band" id="planes" data-s="7">
       <div className="in">
         <h2 className="k" data-kin="">
           Planes

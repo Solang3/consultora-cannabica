@@ -7,6 +7,30 @@ export const contacto = {
   zona: "[ciudad o región]",
 };
 
+/** Aparece cuando se apagan las luces de la sala. */
+export const lema = {
+  linea1: "Lo que no se ve",
+  linea2: "también se cultiva",
+  bajada: "El aire, el descanso, la paciencia, el dato anotado. Ahí está nuestro trabajo.",
+};
+
+export const nosotros = {
+  frase: "Cultivamos, y armamos salas para otros que cultivan.",
+  texto:
+    "Sabemos lo que cuesta empezar: equipos que sobran, consejos que se contradicen y un primer ciclo que sale como puede. Por eso planificamos antes de comprar y medimos antes de opinar.",
+  principios: [
+    {
+      titulo: "Primero el plano",
+      texto: "No comprás nada hasta que el proyecto cierre en el espacio y en el presupuesto.",
+    },
+    { titulo: "Datos, no mitos", texto: "Clima, luz, pH y análisis de la cosecha. Decidimos con lo que medimos." },
+    {
+      titulo: "Que aprendas a hacerlo",
+      texto: "Te explicamos cada paso para que el próximo ciclo dependa menos de nosotros.",
+    },
+  ],
+};
+
 export type Capitulo = {
   id: string;
   titulo: string;
