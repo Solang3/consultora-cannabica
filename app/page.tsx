@@ -3,7 +3,7 @@ import { Contacto } from "@/components/Contacto";
 import { Nosotros } from "@/components/Nosotros";
 import { Planes } from "@/components/Planes";
 import { Sala } from "@/components/Sala";
-import { lema } from "@/lib/contenido";
+import { lema, portada } from "@/lib/contenido";
 
 export default function Home() {
   return (
@@ -29,8 +29,9 @@ export default function Home() {
         <section className="hero" id="inicio" data-s="0">
           <div>
             <h1>
-              De cuarto común
-              <br />a sala pro
+              {portada.linea1}
+              <br />
+              {portada.linea2}
             </h1>
             <p>
               Armamos tu sala, planificamos tus ciclos y medimos tu cosecha con laboratorio portátil. Bajá y mirá cómo

@@ -7,6 +7,9 @@ export const contacto = {
   zona: "[ciudad o región]",
 };
 
+/** Título de la portada. */
+export const portada = { linea1: "Prendé", linea2: "tu sala" };
+
 /** Aparece cuando se apagan las luces de la sala. */
 export const lema = {
   linea1: "Lo que no se ve",
