@@ -1,0 +1,65 @@
+import { Capitulos } from "@/components/Capitulos";
+import { Contacto } from "@/components/Contacto";
+import { Planes } from "@/components/Planes";
+import { Sala } from "@/components/Sala";
+
+export default function Home() {
+  return (
+    <>
+      <Sala />
+      <header>
+        <a className="logo" href="#inicio" aria-label="12/12, inicio">
+          12/12
+        </a>
+        <nav aria-label="Principal">
+          <a href="#salas">Servicios</a>
+          <a href="#laboratorio">Laboratorio</a>
+          <a href="#planes">Planes</a>
+          <a href="#contacto">Contacto</a>
+          {/* El texto y el estado de este botón los maneja lib/sala.js */}
+          <button id="luz" type="button" aria-pressed="false" suppressHydrationWarning>
+            Apagar luces
+          </button>
+        </nav>
+      </header>
+      <main>
+        <section className="hero" id="inicio" data-s="0">
+          <div>
+            <h1>
+              De cuarto común
+              <br />a sala pro
+            </h1>
+            <p>
+              Armamos tu sala, planificamos tus ciclos y medimos tu cosecha con laboratorio portátil. Bajá y mirá cómo se
+              arma.
+            </p>
+            <a className="b" href="#planes">
+              Ver planes
+            </a>
+          </div>
+        </section>
+        <Capitulos />
+        <section className="noche" data-s="5">
+          <div>
+            <h2>
+              Doce horas
+              <br />
+              de oscuridad
+            </h2>
+            <p>La planta necesita la noche para florecer. Si hay que entrar, se entra con luz verde: movela por la sala.</p>
+          </div>
+        </section>
+        <Planes />
+        <section id="contacto" data-s="7">
+          <Contacto />
+          <footer>
+            <p className="k" data-kin="" aria-hidden="true">
+              12/12
+            </p>
+            <p>Doce horas de luz, doce de oscuridad. Así empieza la floración.</p>
+          </footer>
+        </section>
+      </main>
+    </>
+  );
+}

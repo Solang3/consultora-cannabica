@@ -1,0 +1,107 @@
+/** Todo el texto editable del sitio. Los datos entre corchetes están pendientes. */
+
+export const contacto = {
+  /** Solo números, con código de país: 5491112345678. Vacío = el formulario avisa que falta. */
+  whatsapp: "",
+  instagram: "[tu usuario]",
+  zona: "[ciudad o región]",
+};
+
+export type Capitulo = {
+  id: string;
+  titulo: string;
+  /** Número de capítulo de la escena 3D (ver lib/sala.js). */
+  escena: number;
+  /** Largo del recorrido, en % del alto de la pantalla. */
+  alto: number;
+  servicios: { nombre: string; detalle: string }[];
+};
+
+export const capitulos: Capitulo[] = [
+  {
+    id: "salas",
+    titulo: "Salas",
+    escena: 1,
+    alto: 420,
+    servicios: [
+      { nombre: "Diseño de sala", detalle: "Plano, distribución, iluminación, ventilación y carga eléctrica." },
+      { nombre: "Armado e instalación", detalle: "Montamos carpas, cuartos y salas completas, listos para usar." },
+      { nombre: "Mejora de salas existentes", detalle: "Medimos clima y luz, y te decimos qué corregir primero." },
+      { nombre: "Riego y automatización", detalle: "Riego, control de clima y alarmas según tu espacio." },
+    ],
+  },
+  {
+    id: "cultivo",
+    titulo: "Cultivo",
+    escena: 2,
+    alto: 420,
+    servicios: [
+      { nombre: "Planificación de ciclos", detalle: "Calendario por lote, desde el plantín hasta el curado." },
+      { nombre: "Elección de genéticas", detalle: "Variedades según tu espacio, tu experiencia y lo que buscás." },
+      { nombre: "Plan de riego y nutrición", detalle: "Qué dar, cuánto y cuándo, con control de pH y conductividad." },
+      { nombre: "Control de plagas", detalle: "Prevención, monitoreo y manejo en cada etapa." },
+    ],
+  },
+  {
+    id: "laboratorio",
+    titulo: "Laboratorio",
+    escena: 3,
+    alto: 300,
+    servicios: [
+      {
+        nombre: "Análisis de cannabinoides y terpenos",
+        detalle: "THC y CBD totales y ácidos, CBG y terpenos totales, con el laboratorio portátil Valenveras.",
+      },
+      { nombre: "Comparación de lotes y genéticas", detalle: "Resultados lado a lado para decidir qué repetir." },
+    ],
+  },
+  {
+    id: "formacion",
+    titulo: "Formación",
+    escena: 4,
+    alto: 260,
+    servicios: [
+      { nombre: "Talleres", detalle: "Cultivo, cosecha, secado y curado, para grupos chicos." },
+      { nombre: "Capacitación de equipos", detalle: "Para clubes y organizaciones, en su propia sala." },
+    ],
+  },
+];
+
+export type Plan = { nombre: string; para: string; precio: string; incluye: string[] };
+
+export const planes: Plan[] = [
+  {
+    nombre: "Autocultivo",
+    para: "Para una carpa o un cuarto en casa",
+    precio: "[precio]",
+    incluye: [
+      "Calendario de tu ciclo",
+      "Consultas por WhatsApp",
+      "Una videollamada por mes",
+      "Un análisis de laboratorio por ciclo",
+    ],
+  },
+  {
+    nombre: "Sala",
+    para: "Para una sala dedicada al cultivo",
+    precio: "[precio]",
+    incluye: [
+      "Todo lo del plan Autocultivo",
+      "Una visita por mes",
+      "Ajuste de riego, nutrición y clima",
+      "Análisis de cada genética que coseches",
+    ],
+  },
+  {
+    nombre: "Club",
+    para: "Para clubes y organizaciones",
+    precio: "[precio]",
+    incluye: [
+      "Todo lo del plan Sala",
+      "Dos visitas por mes",
+      "Planificación de lotes escalonados",
+      "Análisis e informe de cada lote",
+      "Capacitación del equipo",
+    ],
+  },
+];
