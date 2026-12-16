@@ -17,8 +17,9 @@ export function Capitulos() {
           {id === "laboratorio" && (
             <>
               <p className="note">
-                Mide flor seca y molida en el momento. Es una medición orientativa y no reemplaza un certificado de
-                laboratorio.
+                Valenveras es un escáner de infrarrojo cercano que entra en la mano. Secamos y molemos una muestra de flor
+                o de hoja, la escaneamos y el resultado sale en el celular en minutos, en tu sala. Es una medición
+                orientativa: no reemplaza un certificado de laboratorio.
               </p>
               <a className="b" href="#contacto" data-pick="Análisis de laboratorio">
                 Pedir un análisis

@@ -73,13 +73,24 @@ export const capitulos: Capitulo[] = [
     id: "laboratorio",
     titulo: "Laboratorio",
     escena: 3,
-    alto: 300,
+    alto: 380,
     servicios: [
       {
-        nombre: "Análisis de cannabinoides y terpenos",
-        detalle: "THC y CBD totales y ácidos, CBG y terpenos totales, con el laboratorio portátil Valenveras.",
+        nombre: "Potencia",
+        detalle: "THC, THCA, CBD, CBDA y CBG, para saber qué tenés antes de curar o de repetir una genética.",
       },
-      { nombre: "Comparación de lotes y genéticas", detalle: "Resultados lado a lado para decidir qué repetir." },
+      {
+        nombre: "Terpenos",
+        detalle: "Terpeno dominante, como mirceno, limoneno, cariofileno o linalool: el perfil de aroma de cada lote.",
+      },
+      {
+        nombre: "Nutrientes de la hoja",
+        detalle: "Nitrógeno, fósforo, potasio, calcio, magnesio, hierro, manganeso y zinc, para corregir la nutrición a tiempo.",
+      },
+      {
+        nombre: "Secado y curado",
+        detalle: "Materia seca y actividad de agua, para saber cuándo frascar y evitar hongos.",
+      },
     ],
   },
   {
