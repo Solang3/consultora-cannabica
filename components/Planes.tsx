@@ -1,7 +1,7 @@
 "use client";
 
 import type { PointerEvent } from "react";
-import { planes } from "@/lib/contenido";
+import { extras, planes } from "@/lib/contenido";
 
 function inclinar(e: PointerEvent<HTMLElement>) {
   if (e.pointerType !== "mouse" || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
@@ -44,6 +44,16 @@ export function Planes() {
             </article>
           ))}
         </div>
+        <h3 className="ex-t">Extras</h3>
+        <p className="lead">Se suman a cualquier plan o se contratan solos. Pago único.</p>
+        <ul className="ex">
+          {extras.map((x) => (
+            <li key={x.nombre}>
+              <span>{x.nombre}</span>
+              <b>{x.precio}</b>
+            </li>
+          ))}
+        </ul>
       </div>
     </section>
   );

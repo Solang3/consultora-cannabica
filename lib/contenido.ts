@@ -111,35 +111,50 @@ export const planes: Plan[] = [
   {
     nombre: "Autocultivo",
     para: "Para una carpa o un cuarto en casa",
-    precio: "[precio]",
+    precio: "USD 90",
     incluye: [
       "Calendario de tu ciclo",
       "Consultas por WhatsApp",
       "Una videollamada por mes",
-      "Un análisis de laboratorio por ciclo",
+      "2 análisis de laboratorio por mes",
     ],
   },
   {
     nombre: "Sala",
     para: "Para una sala dedicada al cultivo",
-    precio: "[precio]",
+    precio: "USD 320",
     incluye: [
       "Todo lo del plan Autocultivo",
       "Una visita por mes",
       "Ajuste de riego, nutrición y clima",
-      "Análisis de cada genética que coseches",
+      "6 análisis de laboratorio por mes",
     ],
   },
   {
     nombre: "Club",
     para: "Para clubes y organizaciones",
-    precio: "[precio]",
+    precio: "USD 750",
     incluye: [
       "Todo lo del plan Sala",
       "Dos visitas por mes",
       "Planificación de lotes escalonados",
-      "Análisis e informe de cada lote",
+      "15 análisis de laboratorio por mes, con informe de cada lote",
       "Capacitación del equipo",
     ],
   },
+];
+
+
+/** Servicios que se suman a cualquier plan o se contratan solos. Precio único, en dólares. */
+export const extras: { nombre: string; precio: string }[] = [
+  { nombre: "Plan de nutrición personalizado, por etapa", precio: "USD 80" },
+  { nombre: "Plan de control de plagas", precio: "USD 70" },
+  { nombre: "Elección de genéticas", precio: "USD 50" },
+  { nombre: "Calendario de lotes escalonados", precio: "USD 150" },
+  { nombre: "Diagnóstico de sala existente, con informe", precio: "USD 180" },
+  { nombre: "Diseño de sala con plano", precio: "desde USD 300" },
+  { nombre: "Cosecha, secado y curado asistidos", precio: "USD 150" },
+  { nombre: "Visita extra", precio: "USD 100" },
+  { nombre: "Taller grupal, por persona", precio: "USD 50" },
+  { nombre: "Análisis extra, con plan / suelto", precio: "USD 12 / USD 15" },
 ];

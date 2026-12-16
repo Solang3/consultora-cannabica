@@ -406,6 +406,31 @@ h1 {
   background: #fff;
   color: #000;
 }
+.ex-t {
+  margin-top: 72px;
+  font-size: clamp(36px, 6vw, 72px);
+  line-height: 0.85;
+  font-weight: 800;
+  font-stretch: 62%;
+}
+.ex {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr));
+  column-gap: 40px;
+}
+.ex li {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 16px;
+  padding: 14px 0;
+  border-top: 1.5px solid #fff3;
+}
+.ex b {
+  white-space: nowrap;
+  color: var(--p);
+  font-weight: 800;
+}
 #contacto {
   padding-block: 22vh 0;
 }
