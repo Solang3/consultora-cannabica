@@ -3,7 +3,7 @@
 import { useEffect, useState, type FormEvent } from "react";
 import { contacto, planes } from "@/lib/contenido";
 
-const opciones = ["Un servicio puntual", "Análisis de laboratorio", ...planes.map((p) => `Plan ${p.nombre}`)];
+const opciones = ["Un servicio puntual", "Análisis de laboratorio", ...planes.map((p) => `Paquete ${p.nombre}`)];
 
 export function Contacto() {
   const [interes, setInteres] = useState(opciones[0]);

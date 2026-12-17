@@ -17,7 +17,7 @@ export default function Home() {
           <a href="#salas">Servicios</a>
           <a href="#laboratorio">Laboratorio</a>
           <a href="#nosotros">Nosotros</a>
-          <a href="#planes">Planes</a>
+          <a href="#planes">Paquetes</a>
           <a href="#contacto">Contacto</a>
           {/* El texto y el estado de este botón los maneja lib/sala.js */}
           <button id="luz" type="button" aria-pressed="false" suppressHydrationWarning>
@@ -38,7 +38,7 @@ export default function Home() {
               se arma.
             </p>
             <a className="b" href="#planes">
-              Ver planes
+              Ver paquetes
             </a>
           </div>
         </section>

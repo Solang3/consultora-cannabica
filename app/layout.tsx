@@ -14,7 +14,7 @@ const vercel = process.env.VERCEL_PROJECT_PRODUCTION_URL;
 const url = process.env.NEXT_PUBLIC_SITE_URL ?? (vercel ? `https://${vercel}` : "http://localhost:3000");
 const title = "12/12, salas de cultivo";
 const description =
-  "Armado de salas, planificación de cultivos y análisis con laboratorio portátil. Servicios puntuales y planes mensuales.";
+  "Armado de salas, planificación de cultivos y análisis con laboratorio portátil. Servicios puntuales y paquetes por ciclo.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(url),

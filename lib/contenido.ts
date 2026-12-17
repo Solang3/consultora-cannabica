@@ -107,43 +107,43 @@ export const capitulos: Capitulo[] = [
 
 export type Plan = { nombre: string; para: string; precio: string; incluye: string[] };
 
+/** Paquetes de pago único. Cada uno cubre un ciclo completo, de esqueje a curado (unos 4 meses). */
 export const planes: Plan[] = [
   {
     nombre: "Autocultivo",
     para: "Para una carpa o un cuarto en casa",
-    precio: "USD 90",
+    precio: "USD 300",
     incluye: [
       "Calendario de tu ciclo",
-      "Consultas por WhatsApp",
-      "Una videollamada por mes",
-      "2 análisis de laboratorio por mes",
+      "Consultas por WhatsApp durante el ciclo",
+      "4 videollamadas",
+      "6 análisis de laboratorio",
     ],
   },
   {
     nombre: "Sala",
     para: "Para una sala dedicada al cultivo",
-    precio: "USD 320",
+    precio: "USD 1.100",
     incluye: [
-      "Todo lo del plan Autocultivo",
-      "Una visita por mes",
+      "Todo lo del paquete Autocultivo",
+      "4 visitas a tu sala",
       "Ajuste de riego, nutrición y clima",
-      "6 análisis de laboratorio por mes",
+      "20 análisis de laboratorio",
     ],
   },
   {
     nombre: "Club",
     para: "Para clubes y organizaciones",
-    precio: "USD 750",
+    precio: "USD 2.600",
     incluye: [
-      "Todo lo del plan Sala",
-      "Dos visitas por mes",
+      "Todo lo del paquete Sala",
+      "8 visitas a tu sala",
       "Planificación de lotes escalonados",
-      "15 análisis de laboratorio por mes, con informe de cada lote",
+      "50 análisis de laboratorio, con informe de cada lote",
       "Capacitación del equipo",
     ],
   },
 ];
-
 
 /** Servicios que se suman a cualquier plan o se contratan solos. Precio único, en dólares. */
 export const extras: { nombre: string; precio: string }[] = [
@@ -156,5 +156,6 @@ export const extras: { nombre: string; precio: string }[] = [
   { nombre: "Cosecha, secado y curado asistidos", precio: "USD 150" },
   { nombre: "Visita extra", precio: "USD 100" },
   { nombre: "Taller grupal, por persona", precio: "USD 50" },
-  { nombre: "Análisis extra, con plan / suelto", precio: "USD 12 / USD 15" },
+  { nombre: "Pack de 10 análisis", precio: "USD 120" },
+  { nombre: "Análisis suelto", precio: "USD 15" },
 ];

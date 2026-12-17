@@ -17,9 +17,9 @@ export function Planes() {
     <section className="band" id="planes" data-s="7">
       <div className="in">
         <h2 className="k" data-kin="">
-          Planes
+          Paquetes
         </h2>
-        <p className="lead">Suscripción mensual con análisis incluidos. El armado de la sala se presupuesta aparte.</p>
+        <p className="lead">Un pago único por ciclo completo, de esqueje a curado, con análisis incluidos. El armado de la sala se presupuesta aparte.</p>
         <div className="plans">
           {planes.map((p) => (
             <article
@@ -31,21 +31,21 @@ export function Planes() {
               <h3>{p.nombre}</h3>
               <p>{p.para}</p>
               <p className="pr">
-                {p.precio} <small>por mes</small>
+                {p.precio} <small>por ciclo</small>
               </p>
               <ul>
                 {p.incluye.map((x) => (
                   <li key={x}>{x}</li>
                 ))}
               </ul>
-              <a className="b" href="#contacto" data-pick={`Plan ${p.nombre}`}>
-                Elegir plan {p.nombre}
+              <a className="b" href="#contacto" data-pick={`Paquete ${p.nombre}`}>
+                Elegir {p.nombre}
               </a>
             </article>
           ))}
         </div>
         <h3 className="ex-t">Extras</h3>
-        <p className="lead">Se suman a cualquier plan o se contratan solos. Pago único.</p>
+        <p className="lead">Se suman a cualquier paquete o se contratan solos. Pago único.</p>
         <ul className="ex">
           {extras.map((x) => (
             <li key={x.nombre}>
