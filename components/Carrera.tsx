@@ -25,9 +25,9 @@ export function Carrera() {
   }
 
   return (
-    <section className="band carrera" id="carrera">
+    <section className="band carrera">
       <div className="in">
-        <h2 data-kin="">Carrera</h2>
+        <h1>Carrera</h1>
         <div className="cols">
           <div>
             <p className="grande">{carrera.frase}</p>

@@ -32,6 +32,10 @@ export type Capitulo = {
   titulo: string;
   /** Número de capítulo de la escena 3D (ver lib/sala.js). */
   escena: number;
+  /** Cuánto avanza la escena a lo largo del capítulo. Por defecto, 1. */
+  tramo?: number;
+  nota?: string;
+  boton?: { texto: string; elige: string };
   /** Largo del recorrido, en % del alto de la pantalla. */
   alto: number;
   servicios: { nombre: string; detalle: string }[];
@@ -67,6 +71,8 @@ export const capitulos: Capitulo[] = [
     titulo: "Laboratorio",
     escena: 3,
     alto: 380,
+    nota: "Valenveras es un escáner de infrarrojo cercano que entra en la mano. Secamos y molemos una muestra de flor o de hoja, la escaneamos y el resultado sale en el celular en minutos, en tu sala. Es una medición orientativa: no reemplaza un certificado de laboratorio.",
+    boton: { texto: "Pedir un análisis", elige: "Análisis de laboratorio" },
     servicios: [
       {
         nombre: "Potencia",
@@ -87,9 +93,28 @@ export const capitulos: Capitulo[] = [
     ],
   },
   {
+    id: "extracciones",
+    titulo: "Extracciones",
+    escena: 4,
+    tramo: 0.5,
+    alto: 380,
+    servicios: [
+      { nombre: "Sin solventes", detalle: "Rosin, hash con agua y hielo, y tamizado en seco (dry sift y kief)." },
+      {
+        nombre: "Con solventes",
+        detalle: "Etanol para full spectrum, RSO y tinturas. CO₂ supercrítico, e hidrocarburos en circuito cerrado para live resin, shatter y budder.",
+      },
+      { nombre: "Aceites dosificados", detalle: "En MCT o en oliva, descarboxilados y con la concentración que necesites." },
+      { nombre: "Tópicos", detalle: "Cremas y bálsamos a partir de tu propio extracto." },
+    ],
+    nota: "Procesamos la flor y el trim de tu cultivo, o te enseñamos a hacerlo. Las extracciones con solventes se hacen en equipos cerrados, solo para personas inscriptas en REPROCANN y organizaciones habilitadas.",
+    boton: { texto: "Pedir presupuesto", elige: "Extracciones" },
+  },
+  {
     id: "formacion",
     titulo: "Formación",
-    escena: 4,
+    escena: 4.5,
+    tramo: 0.5,
     alto: 260,
     servicios: [
       { nombre: "Talleres", detalle: "Cultivo, cosecha, secado y curado, para grupos chicos." },
@@ -168,39 +193,3 @@ export const carrera = {
   ],
 };
 
-/** Sección Extracciones: métodos agrupados. */
-export const extracciones = {
-  frase: "Tu cosecha, en el formato que necesites.",
-  texto:
-    "Procesamos la flor y el trim de tu cultivo, o te enseñamos a hacerlo. Medimos la potencia de los extractos sólidos con el laboratorio portátil.",
-  grupos: [
-    {
-      nombre: "Sin solventes",
-      metodos: [
-        { nombre: "Rosin", detalle: "Flor, hash o tamizado prensados con calor y presión." },
-        { nombre: "Hash con agua y hielo", detalle: "Bubble hash y ice-o-lator, separado por micronaje." },
-        { nombre: "Tamizado en seco", detalle: "Dry sift y kief, con mallas de distintos tamaños." },
-      ],
-    },
-    {
-      nombre: "Con solventes",
-      metodos: [
-        { nombre: "Etanol", detalle: "Extractos full spectrum, RSO y tinturas." },
-        { nombre: "CO₂ supercrítico", detalle: "Extracto limpio y fraccionado, sin restos de solvente." },
-        {
-          nombre: "Hidrocarburos en circuito cerrado",
-          detalle: "Live resin, shatter y budder, con purgado al vacío.",
-        },
-      ],
-    },
-    {
-      nombre: "Aceites y derivados",
-      metodos: [
-        { nombre: "Aceites dosificados", detalle: "En MCT o en oliva, con la concentración que necesites." },
-        { nombre: "Descarboxilado", detalle: "Activación a temperatura controlada, para comestibles y aceites." },
-        { nombre: "Tópicos", detalle: "Cremas y bálsamos a partir de tu propio extracto." },
-      ],
-    },
-  ],
-  nota: "Las extracciones con solventes se hacen en equipos cerrados, solo para personas inscriptas en REPROCANN y organizaciones habilitadas.",
-};

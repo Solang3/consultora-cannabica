@@ -1,7 +1,5 @@
 import { Capitulos } from "@/components/Capitulos";
-import { Carrera } from "@/components/Carrera";
 import { Contacto } from "@/components/Contacto";
-import { Extracciones } from "@/components/Extracciones";
 import { Nosotros } from "@/components/Nosotros";
 import { Planes } from "@/components/Planes";
 import { Sala } from "@/components/Sala";
@@ -18,10 +16,9 @@ export default function Home() {
         <nav aria-label="Principal">
           <a href="#salas">Servicios</a>
           <a href="#laboratorio">Laboratorio</a>
-          <a href="#extracciones">Extracciones</a>
           <a href="#nosotros">Nosotros</a>
           <a href="#planes">Paquetes</a>
-          <a href="#carrera">Carrera</a>
+          <a href="/carrera">Carrera</a>
           <a href="#contacto">Contacto</a>
           {/* El texto y el estado de este botón los maneja lib/sala.js */}
           <button id="luz" type="button" aria-pressed="false" suppressHydrationWarning>
@@ -47,10 +44,8 @@ export default function Home() {
           </div>
         </section>
         <Capitulos />
-        <Extracciones />
         <Nosotros />
         <Planes />
-        <Carrera />
         <section id="contacto" data-s="8">
           <Contacto />
           <footer>
@@ -58,6 +53,9 @@ export default function Home() {
               12/12
             </p>
             <p>Doce horas de luz, doce de oscuridad. Así empieza la floración.</p>
+            <p className="pie-l">
+              <a href="/carrera">Trabajá con nosotros</a>
+            </p>
           </footer>
         </section>
       </main>

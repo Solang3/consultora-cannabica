@@ -171,7 +171,7 @@ h1 {
   text-shadow: 0 0 16px #000;
 }
 @media (max-width: 900px) {
-  nav a:not([href="#planes"]) {
+  nav a:not([href$="#planes"]) {
     display: none;
   }
   .logo {
@@ -414,60 +414,15 @@ h1 {
   color: var(--p);
   font-weight: 800;
 }
-.extr {
-  background: linear-gradient(#0000, #000c 10%, #000c 90%, #0000);
-}
-.extr .in {
-  display: grid;
-  gap: clamp(32px, 6vh, 64px);
-}
-.extr h2 {
-  font-size: clamp(40px, min(11.4vw, 21vh), 190px);
-  line-height: 0.8;
-}
-.extr .cols {
-  margin-top: 0;
-  align-items: end;
-}
-.grupos {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
-  gap: 40px 48px;
-}
-.grupos h3 {
-  font-size: 15px;
-  font-weight: 800;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--p);
-  margin-bottom: 8px;
-}
-.grupos li {
-  border-top: 1.5px solid #fff3;
-  padding: 14px 0;
-}
-.grupos h4 {
-  margin: 0 0 2px;
-  font-size: 21px;
-  font-weight: 700;
-}
-.grupos li p {
-  color: #d8ccd5;
-}
-.extr .pie {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 20px;
-}
-.extr .note {
-  max-width: 38em;
+.pie-l {
+  margin-top: 16px;
+  font-size: 17px;
+  font-weight: 600;
 }
 .carrera {
   background: linear-gradient(#0000, #000c 14%, #000c 86%, #0000);
 }
-.carrera h2 {
+.carrera h1 {
   font-size: clamp(40px, min(11.4vw, 21vh), 190px);
   line-height: 0.8;
 }
@@ -578,7 +533,7 @@ footer .k {
   letter-spacing: -0.04em;
   color: var(--p);
 }
-footer p:last-child {
+footer .k + p {
   margin-top: 28px;
   font-size: 20px;
 }
