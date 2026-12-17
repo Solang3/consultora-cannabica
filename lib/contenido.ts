@@ -11,21 +11,22 @@ export const contacto = {
 export const portada = { linea1: "Prendé", linea2: "tu sala" };
 
 export const nosotros = {
-  frase: "Cultivamos, y armamos salas para otros que cultivan.",
+  frase: "Una consultora. Todo el equipo que tu proyecto necesita.",
   texto:
-    "Sabemos lo que cuesta empezar: equipos que sobran, consejos que se contradicen y un primer ciclo que sale como puede. Por eso planificamos antes de comprar y medimos antes de opinar.",
-  principios: [
-    {
-      titulo: "Primero el plano",
-      texto: "No comprás nada hasta que el proyecto cierre en el espacio y en el presupuesto.",
-    },
-    { titulo: "Datos, no mitos", texto: "Clima, luz, pH y análisis de la cosecha. Decidimos con lo que medimos." },
-    {
-      titulo: "Que aprendas a hacerlo",
-      texto: "Te explicamos cada paso para que el próximo ciclo dependa menos de nosotros.",
-    },
+    "Somos una consultora con una amplia red de profesionales calificados del cannabis. Entendemos tu proyecto, seleccionamos a los mejores para cada etapa y los conectamos en un solo equipo, con un solo interlocutor.",
+  red: [
+    { titulo: "Ingenieros agrónomos", texto: "Sustratos, nutrición, sanidad vegetal y diseño agronómico." },
+    { titulo: "Abogados", texto: "REPROCANN, habilitaciones, asociaciones civiles y contratos." },
+    { titulo: "Directores de cultivo", texto: "Planificación, procesos y gestión de la producción." },
+    { titulo: "Master growers", texto: "Genéticas, manejo de sala y cosecha, con años de oficio." },
+  ],
+  pasos: [
+    { titulo: "Entendemos tu proyecto", texto: "Escala, objetivos, presupuesto y marco legal, antes de proponer nada." },
+    { titulo: "Armamos tu equipo", texto: "Elegimos de nuestra red a los profesionales que tu proyecto necesita, ni uno más." },
+    { titulo: "Coordinamos y medimos", texto: "Seguimos cada etapa y decidimos con datos de cada ciclo." },
   ],
 };
+
 
 export type Capitulo = {
   id: string;

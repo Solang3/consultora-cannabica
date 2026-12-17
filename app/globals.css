@@ -333,6 +333,39 @@ h1 {
   font-weight: 700;
   margin-bottom: 4px;
 }
+.nos .eti {
+  font-size: 15px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--g);
+  margin-bottom: 12px;
+}
+.pasos {
+  list-style: none;
+  margin: clamp(48px, 9vh, 96px) 0 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+  gap: 32px 48px;
+}
+.nos .pasos li {
+  border-top: 1.5px solid #fff4;
+  padding: 16px 0 0;
+}
+.pasos span {
+  display: block;
+  font-size: 44px;
+  font-weight: 800;
+  font-stretch: 125%;
+  line-height: 1;
+  color: var(--g);
+  margin-bottom: 10px;
+}
+.nos .pasos h3 {
+  font-size: 22px;
+  font-weight: 700;
+}
 .lead {
   max-width: 30em;
   font-size: 19px;

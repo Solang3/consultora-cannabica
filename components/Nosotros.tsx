@@ -10,15 +10,27 @@ export function Nosotros() {
             <p className="grande">{nosotros.frase}</p>
             <p>{nosotros.texto}</p>
           </div>
-          <ul>
-            {nosotros.principios.map((p) => (
-              <li key={p.titulo}>
-                <h3>{p.titulo}</h3>
-                <p>{p.texto}</p>
-              </li>
-            ))}
-          </ul>
+          <div>
+            <h3 className="eti">Nuestra red</h3>
+            <ul>
+              {nosotros.red.map((p) => (
+                <li key={p.titulo}>
+                  <h3>{p.titulo}</h3>
+                  <p>{p.texto}</p>
+                </li>
+              ))}
+            </ul>
+          </div>
         </div>
+        <ol className="pasos">
+          {nosotros.pasos.map((p, i) => (
+            <li key={p.titulo}>
+              <span>0{i + 1}</span>
+              <h3>{p.titulo}</h3>
+              <p>{p.texto}</p>
+            </li>
+          ))}
+        </ol>
       </div>
     </section>
   );
