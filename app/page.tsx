@@ -1,6 +1,7 @@
 import { Capitulos } from "@/components/Capitulos";
 import { Carrera } from "@/components/Carrera";
 import { Contacto } from "@/components/Contacto";
+import { Extracciones } from "@/components/Extracciones";
 import { Nosotros } from "@/components/Nosotros";
 import { Planes } from "@/components/Planes";
 import { Sala } from "@/components/Sala";
@@ -17,6 +18,7 @@ export default function Home() {
         <nav aria-label="Principal">
           <a href="#salas">Servicios</a>
           <a href="#laboratorio">Laboratorio</a>
+          <a href="#extracciones">Extracciones</a>
           <a href="#nosotros">Nosotros</a>
           <a href="#planes">Paquetes</a>
           <a href="#carrera">Carrera</a>
@@ -45,6 +47,7 @@ export default function Home() {
           </div>
         </section>
         <Capitulos />
+        <Extracciones />
         <section className="noche" data-s="5">
           <div>
             <h2>

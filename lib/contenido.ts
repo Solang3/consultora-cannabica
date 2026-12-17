@@ -174,3 +174,40 @@ export const carrera = {
     { nombre: "Atención y ventas", detalle: "Primer contacto con clientes y armado de propuestas." },
   ],
 };
+
+/** Sección Extracciones: métodos agrupados. */
+export const extracciones = {
+  frase: "Tu cosecha, en el formato que necesites.",
+  texto:
+    "Procesamos la flor y el trim de tu cultivo, o te enseñamos a hacerlo. Medimos la potencia de los extractos sólidos con el laboratorio portátil.",
+  grupos: [
+    {
+      nombre: "Sin solventes",
+      metodos: [
+        { nombre: "Rosin", detalle: "Flor, hash o tamizado prensados con calor y presión." },
+        { nombre: "Hash con agua y hielo", detalle: "Bubble hash y ice-o-lator, separado por micronaje." },
+        { nombre: "Tamizado en seco", detalle: "Dry sift y kief, con mallas de distintos tamaños." },
+      ],
+    },
+    {
+      nombre: "Con solventes",
+      metodos: [
+        { nombre: "Etanol", detalle: "Extractos full spectrum, RSO y tinturas." },
+        { nombre: "CO₂ supercrítico", detalle: "Extracto limpio y fraccionado, sin restos de solvente." },
+        {
+          nombre: "Hidrocarburos en circuito cerrado",
+          detalle: "Live resin, shatter y budder, con purgado al vacío.",
+        },
+      ],
+    },
+    {
+      nombre: "Aceites y derivados",
+      metodos: [
+        { nombre: "Aceites dosificados", detalle: "En MCT o en oliva, con la concentración que necesites." },
+        { nombre: "Descarboxilado", detalle: "Activación a temperatura controlada, para comestibles y aceites." },
+        { nombre: "Tópicos", detalle: "Cremas y bálsamos a partir de tu propio extracto." },
+      ],
+    },
+  ],
+  nota: "Las extracciones con solventes se hacen en equipos cerrados, solo para personas inscriptas en REPROCANN y organizaciones habilitadas.",
+};
