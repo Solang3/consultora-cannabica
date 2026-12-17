@@ -32,7 +32,7 @@ export function Contacto() {
     <div className="card">
       <div>
         <h2>Mostranos tu espacio</h2>
-        <p>Mandanos las medidas y qué querés lograr. Si no sabés qué plan te conviene, lo vemos juntos.</p>
+        <p>Mandanos las medidas y qué querés lograr. Si no sabés qué paquete te conviene, lo vemos juntos.</p>
         <p>
           <b>
             WhatsApp: {contacto.whatsapp ? `+${contacto.whatsapp}` : "[tu número]"}
