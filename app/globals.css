@@ -431,6 +431,40 @@ h1 {
   color: var(--p);
   font-weight: 800;
 }
+.carrera {
+  background: linear-gradient(#0000, #000c 14%, #000c 86%, #0000);
+}
+.carrera h2 {
+  font-size: clamp(40px, min(11.4vw, 21vh), 190px);
+  line-height: 0.8;
+}
+.carrera li {
+  border-top: 4px solid var(--p);
+  padding: 14px 0 18px;
+}
+.carrera h3 {
+  font-size: 21px;
+  font-weight: 700;
+}
+.cv {
+  background: var(--c);
+  color: #000;
+  padding: clamp(24px, 4vw, 48px);
+  align-content: start;
+}
+.cv .b {
+  background: #000;
+  color: #fff;
+  min-height: 56px;
+}
+.cv .b:hover {
+  background: var(--p);
+  color: #000;
+}
+.op {
+  font-weight: 500;
+  color: #555;
+}
 #contacto {
   padding-block: 22vh 0;
 }

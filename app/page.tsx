@@ -1,4 +1,5 @@
 import { Capitulos } from "@/components/Capitulos";
+import { Carrera } from "@/components/Carrera";
 import { Contacto } from "@/components/Contacto";
 import { Nosotros } from "@/components/Nosotros";
 import { Planes } from "@/components/Planes";
@@ -18,6 +19,7 @@ export default function Home() {
           <a href="#laboratorio">Laboratorio</a>
           <a href="#nosotros">Nosotros</a>
           <a href="#planes">Paquetes</a>
+          <a href="#carrera">Carrera</a>
           <a href="#contacto">Contacto</a>
           {/* El texto y el estado de este botón los maneja lib/sala.js */}
           <button id="luz" type="button" aria-pressed="false" suppressHydrationWarning>
@@ -55,6 +57,7 @@ export default function Home() {
         </section>
         <Nosotros />
         <Planes />
+        <Carrera />
         <section id="contacto" data-s="8">
           <Contacto />
           <footer>

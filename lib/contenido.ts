@@ -159,3 +159,18 @@ export const extras: { nombre: string; precio: string }[] = [
   { nombre: "Pack de 10 análisis", precio: "USD 120" },
   { nombre: "Análisis suelto", precio: "USD 15" },
 ];
+
+/** Sección Carrera: búsquedas abiertas y a dónde llegan los CV. */
+export const carrera = {
+  /** Mail que recibe los CV. Vacío = el formulario avisa que falta. */
+  email: "",
+  frase: "Buscamos gente que cultive con datos y con paciencia.",
+  texto:
+    "Si querés trabajar con nosotros, mandanos tu CV aunque no veas una búsqueda que encaje justo. Lo leemos y te escribimos cuando aparezca algo para vos.",
+  areas: [
+    { nombre: "Cultivo", detalle: "Seguimiento de salas, riego, nutrición y manejo de plagas." },
+    { nombre: "Armado de salas", detalle: "Electricidad, ventilación, riego y montaje." },
+    { nombre: "Laboratorio", detalle: "Preparación de muestras, análisis e informes." },
+    { nombre: "Atención y ventas", detalle: "Primer contacto con clientes y armado de propuestas." },
+  ],
+};
