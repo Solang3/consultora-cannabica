@@ -10,13 +10,6 @@ export const contacto = {
 /** Título de la portada. */
 export const portada = { linea1: "Prendé", linea2: "tu sala" };
 
-/** Aparece cuando se apagan las luces de la sala. */
-export const lema = {
-  linea1: "Lo que no se ve",
-  linea2: "también se cultiva",
-  bajada: "El aire, el descanso, la paciencia, el dato anotado. Ahí está nuestro trabajo.",
-};
-
 export const nosotros = {
   frase: "Cultivamos, y armamos salas para otros que cultivan.",
   texto:

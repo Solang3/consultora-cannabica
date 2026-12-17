@@ -5,7 +5,7 @@ import { Extracciones } from "@/components/Extracciones";
 import { Nosotros } from "@/components/Nosotros";
 import { Planes } from "@/components/Planes";
 import { Sala } from "@/components/Sala";
-import { lema, portada } from "@/lib/contenido";
+import { portada } from "@/lib/contenido";
 
 export default function Home() {
   return (
@@ -48,16 +48,6 @@ export default function Home() {
         </section>
         <Capitulos />
         <Extracciones />
-        <section className="noche" data-s="5">
-          <div>
-            <h2>
-              {lema.linea1}
-              <br />
-              {lema.linea2}
-            </h2>
-            <p>{lema.bajada}</p>
-          </div>
-        </section>
         <Nosotros />
         <Planes />
         <Carrera />

@@ -280,29 +280,6 @@ h1 {
     position: static;
   }
 }
-.noche {
-  height: 200vh;
-  height: 200svh;
-}
-.noche > div {
-  position: sticky;
-  top: 0;
-  height: 100vh;
-  height: 100svh;
-  display: flex;
-  flex-direction: column;
-  justify-content: flex-end;
-  gap: 20px;
-  padding: 90px clamp(20px, 4vw, 64px) clamp(28px, 6vh, 64px);
-  pointer-events: none;
-}
-.noche h2 {
-  font-size: clamp(34px, min(6.4vw, 13vh), 112px);
-}
-.noche p {
-  font-size: clamp(18px, 1.6vw, 23px);
-  max-width: 28em;
-}
 .band {
   padding: 120px clamp(20px, 4vw, 64px);
 }
