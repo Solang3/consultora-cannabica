@@ -14,7 +14,7 @@ export default async function LayoutRed({ children }: { children: React.ReactNod
   return (
     <div className="red">
       <header>
-        <a className="logo" href="/" aria-label="12/12, inicio">
+        <a className="logo" href="/red" aria-label="La Red de 12/12, inicio">
           12/12
         </a>
         <nav aria-label="La Red">

@@ -31,11 +31,6 @@ export function Nosotros() {
             </li>
           ))}
         </ol>
-        <p className="pie-l">
-          <a className="b" href="/red">
-            Conocé La Red de profesionales
-          </a>
-        </p>
       </div>
     </section>
   );
