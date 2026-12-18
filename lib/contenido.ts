@@ -1,10 +1,12 @@
 /** Todo el texto editable del sitio. Los datos entre corchetes están pendientes. */
 
 export const contacto = {
-  /** Solo números, con código de país: 5491112345678. Vacío = el formulario avisa que falta. */
+  /** Solo números, con código de país: 5491112345678. Vacío = no se muestra el formulario. */
   whatsapp: "",
-  instagram: "[tu usuario]",
-  zona: "[ciudad o región]",
+  /** Sin @. Vacío = no se muestra. */
+  instagram: "",
+  /** Vacío = no se muestra. */
+  zona: "",
 };
 
 /** Título de la portada. */
