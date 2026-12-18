@@ -67,10 +67,12 @@ export default async function PaginaProyecto({ params }: Props) {
             )}
           </div>
           <dl className="ficha">
-            <dt>Cliente</dt>
-            <dd>
-              <a href={`/red/p/${cliente?.slug}`}>{cliente?.nombre}</a>
-            </dd>
+            <div>
+              <dt>Cliente</dt>
+              <dd>
+                <a href={`/red/p/${cliente?.slug}`}>{cliente?.nombre}</a>
+              </dd>
+            </div>
             {[
               ["Zona", p.zona],
               ["Escala", p.escala],

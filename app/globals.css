@@ -1201,3 +1201,16 @@ legend {
 .panel .acciones form {
   display: contents;
 }
+p.caja {
+  display: block;
+}
+.red .s {
+  color: inherit;
+  opacity: 0.72;
+}
+.rep {
+  align-self: start;
+}
+.lead + .filtro {
+  margin-top: 20px;
+}
