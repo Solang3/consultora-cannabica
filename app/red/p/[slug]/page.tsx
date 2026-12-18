@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Estrellas } from "@/components/red/Estrellas";
+import { verificar } from "@/app/red/acciones";
 import { FormResponder } from "@/components/red/Formularios";
 import { esDestacado, fecha, formatoNota, type Experiencia, type Perfil, type Resena, type Reputacion } from "@/lib/red";
 import { redConectada, supabase, usuarioId } from "@/lib/supabase/server";
@@ -44,6 +45,7 @@ export default async function PaginaPerfil({ params }: Props) {
   const autor = new Map((autores ?? []).map((a) => [a.id, a]));
   const proy = new Map((proys ?? []).map((x) => [x.id, x.titulo as string]));
   const pro = p.tipo === "profesional";
+  const admin = yo ? Boolean((await db.rpc("soy_admin")).data) : false;
 
   return (
     <section className="band">
@@ -104,10 +106,23 @@ export default async function PaginaPerfil({ params }: Props) {
                 </a>
               </p>
             )}
+            {admin && pro && (
+              <form action={verificar} className="admin-box">
+                <input type="hidden" name="perfil" value={p.id} />
+                <p className="s">Solo lo ven los admins de 12/12.</p>
+                <button className="b" name="valor" value={p.verificado ? "no" : "si"}>
+                  {p.verificado ? "Quitar verificado" : "Marcar como verificado"}
+                </button>
+              </form>
+            )}
           </div>
 
           <div className="rep">
-            <p className="rep-nota">{formatoNota(reputacion?.nota)}</p>
+            {reputacion?.nota ? (
+              <p className="rep-nota">{formatoNota(reputacion.nota)}</p>
+            ) : (
+              <p className="rep-vacia">Sin reseñas todavía</p>
+            )}
             <Estrellas nota={reputacion?.nota ?? null} cantidad={reputacion?.cantidad ?? 0} />
             <dl>
               {[

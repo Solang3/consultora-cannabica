@@ -191,3 +191,13 @@ export async function responder(_: Estado, d: FormData): Promise<Estado> {
   revalidatePath("/red", "layout");
   return { ok: "Respuesta publicada." };
 }
+
+/* Admin */
+
+export async function verificar(d: FormData) {
+  const { db } = await sesion();
+  const { data: admin } = await db.rpc("soy_admin");
+  if (!admin) return;
+  await db.from("perfiles").update({ verificado: d.get("valor") === "si" }).eq("id", txt(d, "perfil"));
+  revalidatePath("/red", "layout");
+}
