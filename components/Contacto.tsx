@@ -11,7 +11,7 @@ const opciones = [
 ];
 
 const datos = [
-  ["WhatsApp", contacto.whatsapp && `+${contacto.whatsapp}`],
+  ["WhatsApp", contacto.whatsapp && contacto.whatsappTexto],
   ["Instagram", contacto.instagram && `@${contacto.instagram}`],
   ["Zona de trabajo", contacto.zona],
 ].filter(([, v]) => v);

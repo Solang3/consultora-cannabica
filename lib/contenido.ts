@@ -2,7 +2,9 @@
 
 export const contacto = {
   /** Solo números, con código de país: 5491112345678. Vacío = no se muestra el formulario. */
-  whatsapp: "",
+  whatsapp: "5491137035708",
+  /** Cómo se muestra el número en la página. */
+  whatsappTexto: "+54 9 11 3703-5708",
   /** Sin @. Vacío = no se muestra. */
   instagram: "",
   /** Vacío = no se muestra. */
