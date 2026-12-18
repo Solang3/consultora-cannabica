@@ -18,12 +18,7 @@ export default function Home() {
           <a href="#laboratorio">Laboratorio</a>
           <a href="#nosotros">Nosotros</a>
           <a href="#planes">Paquetes</a>
-          <a href="/carrera">Carrera</a>
           <a href="#contacto">Contacto</a>
-          {/* El texto y el estado de este botón los maneja lib/sala.js */}
-          <button id="luz" type="button" aria-pressed="false" suppressHydrationWarning>
-            Apagar luces
-          </button>
         </nav>
       </header>
       <main>
@@ -54,7 +49,7 @@ export default function Home() {
             </p>
             <p>Doce horas de luz, doce de oscuridad. Así empieza la floración.</p>
             <p className="pie-l">
-              <a href="/carrera">Trabajá con nosotros</a>
+              <a href="/carrera">Carrera</a>
             </p>
           </footer>
         </section>
