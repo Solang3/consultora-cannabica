@@ -462,6 +462,22 @@
   padding: 7px 11px;
   color: #333;
 }
+.red .tabs .tab-off {
+  font-size: 14px;
+  font-weight: 700;
+  padding: 7px 11px;
+  color: #9a9a96;
+  cursor: default;
+}
+.red .tabs .tab-off span {
+  display: inline-block;
+  min-width: 22px;
+  margin-left: 4px;
+  padding: 1px 6px;
+  background: #0000000a;
+  font-size: 12px;
+  text-align: center;
+}
 .red .tabs a span {
   display: inline-block;
   min-width: 22px;
@@ -1049,7 +1065,8 @@
     overflow-x: auto;
     margin-inline: -4px;
   }
-  .red .tabs a {
+  .red .tabs a,
+  .red .tabs .tab-off {
     white-space: nowrap;
   }
 }

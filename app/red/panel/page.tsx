@@ -23,7 +23,7 @@ function Kpi({ n, t, acento, href }: { n: string | number; t: string; acento?: b
   );
   return (
     <li className={acento ? "kpi kpi-on" : "kpi"}>
-      {href ? <a href={href}>{contenido}</a> : <div>{contenido}</div>}
+      {href && n !== 0 ? <a href={href}>{contenido}</a> : <div>{contenido}</div>}
     </li>
   );
 }
@@ -156,11 +156,18 @@ export default async function Panel({ searchParams }: { searchParams: Promise<{ 
               <nav className="tabs" aria-label="Filtrar proyectos">
                 {filtros.map((f) => {
                   const n = f.v ? cuenta(f.v) : proyectos.length;
+                  const actual = (estado ?? "") === f.v;
+                  if (n === 0 && !actual)
+                    return (
+                      <span key={f.v} className="tab-off" aria-disabled="true">
+                        {f.t} <span>0</span>
+                      </span>
+                    );
                   return (
                     <a
                       key={f.v}
                       href={f.v ? `/red/panel?estado=${f.v}` : "/red/panel"}
-                      aria-current={(estado ?? "") === f.v ? "page" : undefined}
+                      aria-current={actual ? "page" : undefined}
                     >
                       {f.t} <span>{n}</span>
                     </a>

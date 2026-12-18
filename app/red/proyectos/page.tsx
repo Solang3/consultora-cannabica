@@ -40,15 +40,21 @@ export default async function Proyectos({ searchParams }: { searchParams: Promis
             <a href="/red/proyectos" aria-current={!valida ? "page" : undefined}>
               Todos <span>{todos.length}</span>
             </a>
-            {especialidades.map((e) => (
-              <a
-                key={e}
-                href={`/red/proyectos?esp=${encodeURIComponent(e)}`}
-                aria-current={valida === e ? "page" : undefined}
-              >
-                {e} <span>{cuenta(e)}</span>
-              </a>
-            ))}
+            {especialidades.map((e) =>
+              cuenta(e) === 0 && valida !== e ? (
+                <span key={e} className="tab-off" aria-disabled="true">
+                  {e} <span>0</span>
+                </span>
+              ) : (
+                <a
+                  key={e}
+                  href={`/red/proyectos?esp=${encodeURIComponent(e)}`}
+                  aria-current={valida === e ? "page" : undefined}
+                >
+                  {e} <span>{cuenta(e)}</span>
+                </a>
+              ),
+            )}
           </nav>
           {lista.length ? (
             <div className="tabla" role="table" aria-label="Proyectos abiertos">
