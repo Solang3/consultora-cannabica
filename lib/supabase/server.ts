@@ -24,6 +24,13 @@ export async function supabase() {
   });
 }
 
+/** Si la cuenta puede publicar proyectos (por ahora, solo 12/12; después, con suscripción). */
+export async function puedoPublicar(): Promise<boolean> {
+  if (!(await usuarioId())) return false;
+  const { data } = await (await supabase()).rpc("puedo_publicar");
+  return data === true;
+}
+
 /** Id del usuario con sesión válida, o null. */
 export async function usuarioId(): Promise<string | null> {
   if (!redConectada) return null;

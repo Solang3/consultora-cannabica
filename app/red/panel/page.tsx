@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { redirect } from "next/navigation";
 import { salir } from "@/app/red/acciones";
 import { estados, fecha, formatoNota, type Proyecto, type Reputacion } from "@/lib/red";
-import { supabase, usuarioId } from "@/lib/supabase/server";
+import { puedoPublicar, supabase, usuarioId } from "@/lib/supabase/server";
 
 export const metadata: Metadata = { title: "Mi panel" };
 
@@ -30,6 +30,7 @@ function Kpi({ n, t, acento, href }: { n: string | number; t: string; acento?: b
 
 export default async function Panel({ searchParams }: { searchParams: Promise<{ estado?: string }> }) {
   const yo = await usuarioId();
+  const publica = await puedoPublicar();
   if (!yo) redirect("/red/entrar");
   const { estado } = await searchParams;
   const db = await supabase();
@@ -94,9 +95,11 @@ export default async function Panel({ searchParams }: { searchParams: Promise<{ 
             <h1>Hola, {perfil.nombre.split(" ")[0]}</h1>
           </div>
           <div className="dash-acc">
-            <a className="b" href="/red/publicar">
-              + Publicar proyecto
-            </a>
+            {publica && (
+              <a className="b" href="/red/publicar">
+                + Publicar proyecto
+              </a>
+            )}
             <a className="b b-3" href={`/red/p/${perfil.slug}`}>
               Ver mi perfil
             </a>
@@ -217,7 +220,7 @@ export default async function Panel({ searchParams }: { searchParams: Promise<{ 
             ) : (
               <p className="dash-vacio">
                 {proyectos.length ? "No hay proyectos en este estado." : "Todavía no publicaste proyectos."}{" "}
-                <a href="/red/publicar">Publicar uno</a>
+                {publica && <a href="/red/publicar">Publicar uno</a>}
               </p>
             )}
           </section>

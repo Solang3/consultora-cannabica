@@ -110,6 +110,8 @@ export async function publicarProyecto(_: Estado, d: FormData): Promise<Estado> 
   const { id, db } = await sesion();
   const { data: perfil } = await db.from("perfiles").select("id").eq("id", id).maybeSingle();
   if (!perfil) return { error: "Primero completá tu perfil." };
+  const { data: habilitada } = await db.rpc("puedo_publicar");
+  if (habilitada !== true) return { error: "Por ahora los proyectos los publica 12/12." };
   const titulo = txt(d, "titulo");
   const descripcion = txt(d, "descripcion");
   if (titulo.length < 5) return { error: "El título es muy corto." };

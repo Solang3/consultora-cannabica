@@ -50,16 +50,16 @@ export default async function Red({ searchParams }: { searchParams: Promise<Busq
           </div>
           <div className="tarjeta">
             <ol className="como">
-              <li>Publicás tu proyecto.</li>
-              <li>Los profesionales se postulan.</li>
-              <li>Comparás perfiles y reseñas, y elegís.</li>
+              <li>Armás tu perfil con tu experiencia.</li>
+              <li>12/12 publica proyectos y te postulás.</li>
+              <li>Cada trabajo cerrado suma reseñas a tu reputación.</li>
             </ol>
             <div className="acciones">
-              <a className="b" href="/red/publicar">
-                Publicar un proyecto
-              </a>
-              <a className="b b-3" href="/red/perfil?tipo=profesional">
+              <a className="b" href="/red/perfil?tipo=profesional">
                 Sumarme como profesional
+              </a>
+              <a className="b b-3" href="/red/proyectos">
+                Ver proyectos
               </a>
             </div>
           </div>

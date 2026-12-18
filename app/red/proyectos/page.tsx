@@ -1,11 +1,12 @@
 import type { Metadata } from "next";
 import { especialidades, fecha, type Proyecto } from "@/lib/red";
-import { redConectada, supabase } from "@/lib/supabase/server";
+import { puedoPublicar, redConectada, supabase } from "@/lib/supabase/server";
 
 export const metadata: Metadata = { title: "Proyectos" };
 
 export default async function Proyectos({ searchParams }: { searchParams: Promise<{ esp?: string }> }) {
   const { esp } = await searchParams;
+  const publica = await puedoPublicar();
   let todos: { p: Proyecto; n: number }[] = [];
   if (redConectada) {
     const db = await supabase();
@@ -28,11 +29,13 @@ export default async function Proyectos({ searchParams }: { searchParams: Promis
           <div>
             <p className="eti">La Red</p>
             <h1>Proyectos abiertos</h1>
-            <p className="lead">Lo que clientes de la red necesitan hoy. Si sos profesional, postulate con tu propuesta.</p>
+            <p className="lead">Lo que 12/12 busca cubrir hoy. Si sos profesional, postulate con tu propuesta.</p>
           </div>
-          <a className="b" href="/red/publicar">
-            + Publicar proyecto
-          </a>
+          {publica && (
+            <a className="b" href="/red/publicar">
+              + Publicar proyecto
+            </a>
+          )}
         </div>
 
         <section className="dash-card">
@@ -96,7 +99,8 @@ export default async function Proyectos({ searchParams }: { searchParams: Promis
             </div>
           ) : (
             <p className="dash-vacio">
-              No hay proyectos abiertos{valida ? ` de ${valida}` : ""} por ahora. <a href="/red/publicar">Publicá el tuyo</a>.
+              No hay proyectos abiertos{valida ? ` de ${valida}` : ""} por ahora.{" "}
+              {publica && <a href="/red/publicar">Publicar uno</a>}
             </p>
           )}
         </section>

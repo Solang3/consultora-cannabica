@@ -1,16 +1,17 @@
 import type { Metadata } from "next";
-import { redConectada, usuarioId } from "@/lib/supabase/server";
+import { puedoPublicar, redConectada, usuarioId } from "@/lib/supabase/server";
 import "@fontsource-variable/inter";
 import "./red.css";
 
 export const metadata: Metadata = {
   title: { default: "La Red · 12/12", template: "%s · La Red · 12/12" },
   description:
-    "Profesionales del cannabis con reputación verificada: agrónomos, abogados, directores de cultivo, instaladores y extractores. Publicá tu proyecto.",
+    "Profesionales del cannabis con reputación verificada: agrónomos, abogados, directores de cultivo, instaladores y extractores.",
 };
 
 export default async function LayoutRed({ children }: { children: React.ReactNode }) {
   const id = await usuarioId();
+  const publica = await puedoPublicar();
   return (
     <div className="red">
       <header>
@@ -20,7 +21,7 @@ export default async function LayoutRed({ children }: { children: React.ReactNod
         <nav aria-label="La Red">
           <a href="/red">Profesionales</a>
           <a href="/red/proyectos">Proyectos</a>
-          <a href="/red/publicar">Publicar</a>
+          {publica && <a href="/red/publicar">Publicar</a>}
           <a className="nav-cta" href={id ? "/red/panel" : "/red/entrar"}>
             {id ? "Mi panel" : "Entrar"}
           </a>
