@@ -210,9 +210,9 @@ create policy "resenar" on public.resenas for insert to authenticated
 create or replace function public.responder_resena(resena uuid, texto text) returns void
 language plpgsql security definer set search_path = '' as $$
 begin
-  update public.resenas set respuesta = texto
-  where id = resena and destinatario_id = (select auth.uid()) and respuesta is null
-    and public.resena_publica(proyecto_id, autor_id, creado);
+  update public.resenas r set respuesta = responder_resena.texto
+  where r.id = responder_resena.resena and r.destinatario_id = (select auth.uid()) and r.respuesta is null
+    and public.resena_publica(r.proyecto_id, r.autor_id, r.creado);
   if not found then raise exception 'No podés responder esta reseña'; end if;
 end $$;
 
