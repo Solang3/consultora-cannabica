@@ -18,6 +18,7 @@ export default function Home() {
           <a href="#laboratorio">Laboratorio</a>
           <a href="#nosotros">Nosotros</a>
           <a href="#planes">Paquetes</a>
+          <a href="/red">La Red</a>
           <a href="/carrera">Carrera</a>
           <a href="#contacto">Contacto</a>
           {/* El texto y el estado de este botón los maneja lib/sala.js */}
