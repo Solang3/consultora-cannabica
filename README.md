@@ -31,3 +31,12 @@ Con dominio propio, cargá `NEXT_PUBLIC_SITE_URL` (ver `.env.example`).
 - Con "reducir movimiento" activado, o sin WebGL, el sitio muestra una versión quieta.
 
 La tipografía es [Archivo](https://github.com/Omnibus-Type/Archivo), con licencia SIL Open Font License 1.1.
+
+## La Red (pool de profesionales)
+
+Páginas en `/red`: directorio de profesionales, perfiles con reputación, proyectos publicados por clientes, postulaciones y reseñas. Usa Supabase (proyecto `doce-doce-red`) para cuentas y datos.
+
+- Variables: `NEXT_PUBLIC_SUPABASE_URL` y `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` (ver `.env.example`). Sin ellas, la red avisa que no está conectada y el resto del sitio anda igual.
+- Base de datos y reglas: `supabase/migrations/`. Las reglas (quién ve y edita qué, reseñas a ciegas, solo reseña quien contrató) viven en la base, no en el código.
+- Para verificar un perfil: en Supabase, tabla `perfiles`, poner `verificado` en `true`.
+- Para sumar un admin: agregar su id de usuario a la tabla `admins`.
