@@ -2,6 +2,9 @@
 
 import { useActionState, useState } from "react";
 import {
+  cambiarClave,
+  crearCuenta,
+  entrarConClave,
   enviarCodigo,
   guardarPerfil,
   postularse,
@@ -31,7 +34,96 @@ function Enviar({ children, pendiente }: { children: React.ReactNode; pendiente:
   );
 }
 
-export function Entrar() {
+type Modo = "clave" | "crear" | "codigo";
+
+export function Entrar({ email: emailInicial = "", invitado = false }: { email?: string; invitado?: boolean }) {
+  const [modo, setModo] = useState<Modo>(invitado ? "crear" : "clave");
+  return (
+    <div className="entrar">
+      <div className="seg" role="tablist" aria-label="Cómo entrar">
+        {(
+          [
+            ["clave", "Con contraseña"],
+            ["codigo", "Con código por mail"],
+          ] as const
+        ).map(([m, t]) => (
+          <button
+            key={m}
+            type="button"
+            role="tab"
+            aria-selected={modo === m || (m === "clave" && modo === "crear")}
+            onClick={() => setModo(m)}
+          >
+            {t}
+          </button>
+        ))}
+      </div>
+      {modo === "codigo" ? (
+        <ConCodigo email={emailInicial} />
+      ) : (
+        <ConClave key={modo} crear={modo === "crear"} email={emailInicial} cambiar={setModo} />
+      )}
+    </div>
+  );
+}
+
+function ConClave({ crear, email, cambiar }: { crear: boolean; email: string; cambiar: (m: Modo) => void }) {
+  const [s, accion, pendiente] = useActionState(crear ? crearCuenta : entrarConClave, inicial);
+  if (crear && s.ok)
+    return (
+      <div className="caja">
+        <p>
+          {s.ok} Revisá <b>{s.email}</b>, también en spam.
+        </p>
+      </div>
+    );
+  return (
+    <form className="caja" action={accion}>
+      <label>
+        Tu mail
+        <input name="email" type="email" required autoComplete="email" inputMode="email" defaultValue={s.email ?? email} />
+      </label>
+      <label>
+        {crear ? "Elegí una contraseña" : "Contraseña"}
+        <input
+          name="clave"
+          type="password"
+          required
+          minLength={crear ? 8 : undefined}
+          autoComplete={crear ? "new-password" : "current-password"}
+        />
+      </label>
+      {crear && (
+        <label>
+          Repetila
+          <input name="clave2" type="password" required minLength={8} autoComplete="new-password" />
+        </label>
+      )}
+      <Enviar pendiente={pendiente}>{crear ? "Crear cuenta" : "Entrar"}</Enviar>
+      <Aviso s={s} />
+      <p className="s">
+        {crear ? (
+          <>
+            ¿Ya tenés cuenta?{" "}
+            <button type="button" className="link" onClick={() => cambiar("clave")}>
+              Entrá
+            </button>
+          </>
+        ) : (
+          <>
+            ¿Primera vez?{" "}
+            <button type="button" className="link" onClick={() => cambiar("crear")}>
+              Creá tu cuenta
+            </button>
+            . ¿Te olvidaste la contraseña? Entrá con código y cambiala desde tu perfil.
+          </>
+        )}
+      </p>
+    </form>
+  );
+}
+
+function ConCodigo({ email: emailInicial }: { email: string }) {
   const [mail, pedir, p1] = useActionState(enviarCodigo, inicial);
   const [cod, verificar, p2] = useActionState(verificarCodigo, inicial);
   const email = cod.email ?? mail.email;
@@ -41,10 +133,10 @@ export function Entrar() {
       <form className="caja" action={pedir}>
         <label>
           Tu mail
-          <input name="email" type="email" required autoComplete="email" inputMode="email" />
+          <input name="email" type="email" required autoComplete="email" inputMode="email" defaultValue={emailInicial} />
         </label>
         <Enviar pendiente={p1}>Mandarme el código</Enviar>
-        <p className="s">Sin contraseñas: te llega un código por mail. Si es tu primera vez, se crea tu cuenta.</p>
+        <p className="s">Sin contraseña: te llega un código por mail. Si es tu primera vez, se crea tu cuenta.</p>
         <Aviso s={mail} />
       </form>
     );
@@ -61,6 +153,26 @@ export function Entrar() {
       </label>
       <Enviar pendiente={p2}>Entrar</Enviar>
       <Aviso s={cod} />
+    </form>
+  );
+}
+
+export function FormClave() {
+  const [s, accion, pendiente] = useActionState(cambiarClave, inicial);
+  return (
+    <form className="caja" action={accion}>
+      <h2>Contraseña</h2>
+      <p className="s">Para entrar con mail y contraseña en vez de pedir un código cada vez.</p>
+      <label>
+        Nueva contraseña
+        <input name="clave" type="password" required minLength={8} autoComplete="new-password" />
+      </label>
+      <label>
+        Repetila
+        <input name="clave2" type="password" required minLength={8} autoComplete="new-password" />
+      </label>
+      <Enviar pendiente={pendiente}>Guardar contraseña</Enviar>
+      <Aviso s={s} />
     </form>
   );
 }

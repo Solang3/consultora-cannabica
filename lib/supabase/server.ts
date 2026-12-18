@@ -37,3 +37,9 @@ export async function usuarioId(): Promise<string | null> {
   const { data } = await (await supabase()).auth.getClaims();
   return (data?.claims.sub as string | undefined) ?? null;
 }
+
+/** Tras entrar: aplica invitaciones pendientes. Si había una, va a completar el perfil. */
+export async function destinoAlEntrar(): Promise<string> {
+  const { data } = await (await supabase()).rpc("aplicar_mis_invitaciones");
+  return data ? "/red/perfil?bienvenida=1" : "/red/panel";
+}

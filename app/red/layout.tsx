@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { puedoPublicar, redConectada, usuarioId } from "@/lib/supabase/server";
+import { puedoPublicar, redConectada, supabase, usuarioId } from "@/lib/supabase/server";
 import "@fontsource-variable/inter";
 import "./red.css";
 
@@ -12,6 +12,7 @@ export const metadata: Metadata = {
 export default async function LayoutRed({ children }: { children: React.ReactNode }) {
   const id = await usuarioId();
   const publica = await puedoPublicar();
+  const admin = id ? (await (await supabase()).rpc("soy_admin")).data === true : false;
   return (
     <div className="red">
       <header>
@@ -22,6 +23,11 @@ export default async function LayoutRed({ children }: { children: React.ReactNod
           <a href="/red">Profesionales</a>
           <a href="/red/proyectos">Proyectos</a>
           {publica && <a href="/red/publicar">Publicar</a>}
+          {admin && (
+            <a className="nav-admin" href="/red/admin">
+              Admin
+            </a>
+          )}
           <a className="nav-cta" href={id ? "/red/panel" : "/red/entrar"}>
             {id ? "Mi panel" : "Entrar"}
           </a>
