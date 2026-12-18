@@ -100,6 +100,11 @@ export default async function Panel({ searchParams }: { searchParams: Promise<{ 
                 + Publicar proyecto
               </a>
             )}
+            {admin && (
+              <a className="b b-3" href="/red/admin">
+                Admin
+              </a>
+            )}
             <a className="b b-3" href={`/red/p/${perfil.slug}`}>
               Ver mi perfil
             </a>

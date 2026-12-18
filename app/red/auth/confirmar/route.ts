@@ -1,6 +1,6 @@
 import type { EmailOtpType } from "@supabase/supabase-js";
 import { NextResponse, type NextRequest } from "next/server";
-import { supabase } from "@/lib/supabase/server";
+import { destinoAlEntrar, supabase } from "@/lib/supabase/server";
 
 /** Link del mail: entra con ?code= (PKCE) o con ?token_hash=&type=. */
 export async function GET(request: NextRequest) {
@@ -18,7 +18,10 @@ export async function GET(request: NextRequest) {
       ? await db.auth.verifyOtp({ token_hash, type })
       : { error: true };
 
-  destino.pathname = error ? "/red/entrar" : "/red/panel";
-  if (error) destino.searchParams.set("error", "link");
-  return NextResponse.redirect(destino);
+  if (error) {
+    destino.pathname = "/red/entrar";
+    destino.searchParams.set("error", "link");
+    return NextResponse.redirect(destino);
+  }
+  return NextResponse.redirect(new URL(await destinoAlEntrar(), request.nextUrl.origin));
 }

@@ -4,7 +4,7 @@ import { revalidatePath } from "next/cache";
 import { headers } from "next/headers";
 import { redirect } from "next/navigation";
 import { aSlug, especialidades } from "@/lib/red";
-import { supabase, usuarioId } from "@/lib/supabase/server";
+import { destinoAlEntrar, supabase, usuarioId } from "@/lib/supabase/server";
 
 export type Estado = { error?: string; ok?: string; email?: string };
 
@@ -39,7 +39,68 @@ export async function verificarCodigo(_: Estado, d: FormData): Promise<Estado> {
   const token = txt(d, "codigo").replace(/\s/g, "");
   const { error } = await (await supabase()).auth.verifyOtp({ email, token, type: "email" });
   if (error) return { email, error: "El código no es válido o venció. Pedí uno nuevo." };
-  redirect("/red/panel");
+  redirect(await destinoAlEntrar());
+}
+
+/* Entrar con mail y contraseña. */
+
+const mailOk = (e: string) => /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(e);
+
+export async function entrarConClave(_: Estado, d: FormData): Promise<Estado> {
+  const email = txt(d, "email").toLowerCase();
+  const password = String(d.get("clave") ?? "");
+  if (!mailOk(email) || !password) return { email, error: "Completá mail y contraseña." };
+  const { error } = await (await supabase()).auth.signInWithPassword({ email, password });
+  if (error)
+    return {
+      email,
+      error:
+        error.code === "email_not_confirmed"
+          ? "Todavía no confirmaste tu mail. Buscá el link que te mandamos."
+          : "Mail o contraseña incorrectos. Si nunca pusiste contraseña, entrá con código.",
+    };
+  redirect(await destinoAlEntrar());
+}
+
+export async function crearCuenta(_: Estado, d: FormData): Promise<Estado> {
+  const email = txt(d, "email").toLowerCase();
+  const password = String(d.get("clave") ?? "");
+  if (!mailOk(email)) return { email, error: "Revisá el mail." };
+  if (password.length < 8) return { email, error: "La contraseña tiene que tener al menos 8 caracteres." };
+  if (password !== String(d.get("clave2") ?? "")) return { email, error: "Las contraseñas no coinciden." };
+  const { data, error } = await (await supabase()).auth.signUp({
+    email,
+    password,
+    options: { emailRedirectTo: `${await origen()}/red/auth/confirmar` },
+  });
+  if (error)
+    return {
+      email,
+      error:
+        error.code === "user_already_exists"
+          ? "Ya hay una cuenta con ese mail. Entrá con tu contraseña o con código."
+          : error.code === "weak_password"
+            ? "Elegí una contraseña más difícil."
+            : "No pudimos crear la cuenta. Probá de nuevo en un rato.",
+    };
+  if (data.session) redirect(await destinoAlEntrar());
+  return { email, ok: "Listo. Te mandamos un mail para confirmar tu cuenta: abrí el link y entrás." };
+}
+
+export async function cambiarClave(_: Estado, d: FormData): Promise<Estado> {
+  const { db } = await sesion();
+  const password = String(d.get("clave") ?? "");
+  if (password.length < 8) return { error: "La contraseña tiene que tener al menos 8 caracteres." };
+  if (password !== String(d.get("clave2") ?? "")) return { error: "Las contraseñas no coinciden." };
+  const { error } = await db.auth.updateUser({ password });
+  if (error) return { error: error.code === "same_password" ? "Es la misma que ya tenías." : "No se pudo cambiar. Probá de nuevo." };
+  return { ok: "Contraseña guardada. La próxima vez podés entrar con mail y contraseña." };
+}
+
+async function origen() {
+  if (process.env.NEXT_PUBLIC_SITE_URL) return process.env.NEXT_PUBLIC_SITE_URL.replace(/\/$/, "");
+  const h = await headers();
+  return `${h.get("x-forwarded-proto") ?? "https"}://${h.get("host")}`;
 }
 
 export async function salir() {
