@@ -5,12 +5,17 @@
   --tinta: #141414;
   --gris: #5f5f5a;
   --linea: #0000001a;
-  --fondo: #ecece8;
+  --fondo: #f5f5f3;
+  --borde: #e4e4e0;
+  --radio: 10px;
   --rosa-texto: #c4007a;
   min-height: 100vh;
   background: var(--fondo);
   color: var(--tinta);
-  font-size: 16px;
+  font-size: 15px;
+  font-family: var(--ui);
+  --ui: "Inter Variable", system-ui, -apple-system, "Segoe UI", sans-serif;
+  -webkit-font-smoothing: antialiased;
 }
 .red main {
   padding-top: 60px;
@@ -96,7 +101,7 @@
 .red .eti,
 .red .dash-eti {
   font-size: 13px;
-  font-weight: 800;
+  font-weight: 700;
   letter-spacing: 0.12em;
   text-transform: uppercase;
   color: var(--rosa-texto);
@@ -105,8 +110,7 @@
 .red h1,
 .red .t-red {
   font-size: clamp(32px, 3.6vw, 48px);
-  font-weight: 800;
-  font-stretch: 112%;
+  font-weight: 700;
   letter-spacing: -0.02em;
   line-height: 1.02;
   margin: 0 0 12px;
@@ -116,8 +120,7 @@
 .red .dash-card h2,
 .red h2 {
   font-size: 22px;
-  font-weight: 800;
-  font-stretch: 105%;
+  font-weight: 700;
   letter-spacing: -0.01em;
   line-height: 1.15;
   margin: 0;
@@ -159,7 +162,7 @@
 .red .b-3 {
   background: #fff;
   color: var(--tinta);
-  box-shadow: inset 0 0 0 2px var(--tinta);
+  box-shadow: inset 0 0 0 1px #d0d0cb;
 }
 .red .b:disabled {
   opacity: 0.6;
@@ -181,7 +184,7 @@
 .red .caja,
 .red .tarjeta {
   background: #fff;
-  border: 2px solid var(--tinta);
+  border: 1px solid var(--borde);
   padding: clamp(16px, 2.4vw, 24px);
   display: grid;
   gap: 14px;
@@ -197,8 +200,7 @@
   justify-self: start;
 }
 .red .dash-alerta {
-  border-color: var(--p);
-  box-shadow: 6px 6px 0 var(--p);
+  background: #fff7fb;
 }
 .red .card-top {
   display: flex;
@@ -260,7 +262,7 @@
   background: var(--tinta);
   color: #fff;
   font-size: 13px;
-  font-weight: 800;
+  font-weight: 700;
 }
 
 /* Filtros */
@@ -272,7 +274,7 @@
   font-size: 13px;
   font-weight: 700;
   background: #fff;
-  border: 2px solid var(--tinta);
+  border: 1px solid var(--borde);
   padding: 14px;
   margin-bottom: 16px;
 }
@@ -290,7 +292,7 @@
   min-height: 44px;
   padding: 9px 12px;
   font-size: 16px;
-  border: 1.5px solid #00000059;
+  border: 1px solid #d0d0cb;
 }
 .red input:focus,
 .red select:focus,
@@ -316,13 +318,13 @@
   height: 100%;
   padding: 16px;
   background: #fff;
-  border: 2px solid var(--tinta);
+  border: 1px solid var(--borde);
   text-decoration: none;
   transition: box-shadow 0.15s, transform 0.15s;
 }
 .red .pro > a:hover {
-  box-shadow: 5px 5px 0 var(--tinta);
-  transform: translate(-2px, -2px);
+  box-shadow: 0 6px 20px #00000014;
+  border-color: #cfcfca;
 }
 .red .pro > a:hover {
   color: inherit;
@@ -332,7 +334,7 @@
 }
 .red .pro h3 {
   font-size: 19px;
-  font-weight: 800;
+  font-weight: 700;
   line-height: 1.15;
 }
 .red .pro .rol {
@@ -347,7 +349,7 @@
   gap: 8px;
   margin-top: 10px;
   padding-top: 10px;
-  border-top: 1.5px solid var(--linea);
+  border-top: 1px solid var(--borde);
 }
 .red .pro .chips,
 .red .pro .marcas {
@@ -363,8 +365,7 @@
   height: 48px;
   background: #000;
   color: var(--p);
-  font-weight: 800;
-  font-stretch: 125%;
+  font-weight: 700;
   font-size: 18px;
 }
 .red .grande-ini {
@@ -384,7 +385,7 @@
 .red .pill {
   display: inline-block;
   font-size: 11px;
-  font-weight: 800;
+  font-weight: 700;
   letter-spacing: 0.06em;
   text-transform: uppercase;
   padding: 4px 8px;
@@ -507,7 +508,7 @@
   align-items: center;
   gap: 12px;
   padding: 12px 4px;
-  border-top: 1.5px solid var(--linea);
+  border-top: 1px solid var(--borde);
 }
 .red .t-proy {
   grid-template-columns: minmax(0, 3fr) minmax(0, 1.6fr) 130px 130px 170px;
@@ -516,8 +517,8 @@
   border-top: 0;
   padding-block: 2px 8px;
   font-size: 12px;
-  font-weight: 800;
-  letter-spacing: 0.1em;
+  font-weight: 600;
+  letter-spacing: 0.05em;
   text-transform: uppercase;
   color: var(--gris);
 }
@@ -527,7 +528,7 @@
 .red .f-tit {
   display: grid;
   gap: 2px;
-  font-weight: 700;
+  font-weight: 600;
   font-size: 16px;
   line-height: 1.25;
 }
@@ -546,11 +547,10 @@
 }
 .red .f-num b {
   font-size: 20px;
-  font-stretch: 125%;
 }
 .red .nuevas {
   font-size: 12px;
-  font-weight: 800;
+  font-weight: 700;
   background: var(--p);
   padding: 3px 7px;
   white-space: nowrap;
@@ -577,7 +577,7 @@
   align-items: center;
   gap: 12px;
   padding: 12px 4px;
-  border-top: 1.5px solid var(--linea);
+  border-top: 1px solid var(--borde);
 }
 .red .filas li:first-child {
   border-top: 0;
@@ -649,7 +649,7 @@
 }
 .red .kpi {
   background: #fff;
-  border: 2px solid var(--tinta);
+  border: 1px solid var(--borde);
 }
 .red .kpi > * {
   display: grid;
@@ -661,8 +661,8 @@
   text-decoration: none;
 }
 .red .kpi:has(a):hover {
-  box-shadow: 5px 5px 0 var(--tinta);
-  transform: translate(-2px, -2px);
+  box-shadow: 0 6px 20px #00000014;
+  border-color: #cfcfca;
   transition: transform 0.15s, box-shadow 0.15s;
 }
 .red .kpi a:hover {
@@ -673,8 +673,7 @@
 }
 .red .kpi-n {
   font-size: clamp(36px, 3.6vw, 48px);
-  font-weight: 800;
-  font-stretch: 125%;
+  font-weight: 700;
   line-height: 0.9;
 }
 .red .kpi-t {
@@ -734,7 +733,7 @@
   grid-template-columns: 110px 1fr;
   gap: 8px;
   padding: 9px 0;
-  border-top: 1.5px solid var(--linea);
+  border-top: 1px solid var(--borde);
 }
 .red .ficha > div:first-child {
   border-top: 0;
@@ -754,7 +753,7 @@
   gap: 10px;
 }
 .red .postu {
-  border: 1.5px solid var(--linea);
+  border: 1px solid var(--borde);
   border-left: 4px solid var(--p);
   padding: 14px;
   display: grid;
@@ -791,8 +790,7 @@
 }
 .red .rep-nota {
   font-size: 56px;
-  font-weight: 800;
-  font-stretch: 125%;
+  font-weight: 700;
   line-height: 0.85;
   color: var(--rosa-texto);
 }
@@ -834,7 +832,7 @@
 }
 .red .exp-lista li {
   padding: 10px 0;
-  border-top: 1.5px solid var(--linea);
+  border-top: 1px solid var(--borde);
 }
 .red .exp-lista li:first-child {
   border-top: 0;
@@ -853,7 +851,7 @@
 }
 .red .resenas > li {
   padding: 14px 0;
-  border-top: 1.5px solid var(--linea);
+  border-top: 1px solid var(--borde);
   display: grid;
   gap: 8px;
 }
@@ -886,7 +884,7 @@
   margin-top: 10px;
 }
 .red .admin-box {
-  border: 2px dashed #19a35b;
+  border: 1px dashed #19a35b;
   padding: 14px;
   display: grid;
   gap: 8px;
@@ -904,7 +902,7 @@
 }
 .red .reglas h3 {
   font-size: 15px;
-  font-weight: 800;
+  font-weight: 700;
   color: var(--tinta);
   margin-bottom: 2px;
 }
@@ -949,7 +947,7 @@
   flex: none;
 }
 .red .tipo label {
-  border: 2px solid var(--tinta);
+  border: 1px solid var(--borde);
   padding: 12px;
 }
 .red .tipo label:has(:checked) {
@@ -981,9 +979,9 @@
 }
 .red .x,
 .red .mas {
-  font: 700 16px var(--archivo), sans-serif;
+  font: 600 16px var(--ui), sans-serif;
   background: #fff;
-  border: 2px solid var(--tinta);
+  border: 1px solid var(--borde);
   color: var(--tinta);
   min-width: 44px;
   min-height: 44px;
@@ -1020,8 +1018,8 @@
   place-items: center;
   width: 44px;
   height: 44px;
-  border: 2px solid var(--tinta);
-  font-weight: 800;
+  border: 1px solid var(--borde);
+  font-weight: 700;
   font-size: 18px;
 }
 .red .nota label:hover span {
@@ -1053,7 +1051,6 @@
     content: " postul.";
     font-size: 13px;
     font-weight: 600;
-    font-stretch: 100%;
   }
 }
 .red .lead {
@@ -1072,4 +1069,286 @@
 }
 .red .ficha.tarjeta {
   gap: 0;
+}
+
+/* Capa dashboard: tipografía de interfaz, líneas finas, esquinas suaves.
+   La letra ancha queda solo en el logo. */
+.red header {
+  position: sticky;
+  top: 0;
+  pointer-events: auto;
+  align-items: center;
+  background: #fff;
+  border-bottom: 1px solid var(--borde);
+  padding: 0 clamp(8px, 3vw, 40px);
+}
+.red header > * {
+  background: transparent;
+  color: var(--tinta);
+}
+.red header .logo {
+  font-family: var(--archivo);
+  font-size: 24px;
+  padding: 16px 12px;
+}
+.red header nav {
+  gap: 4px;
+  font-weight: 500;
+  font-size: 15px;
+}
+.red header nav a {
+  padding: 8px 12px;
+  border-radius: 8px;
+}
+.red header nav a:hover {
+  background: var(--fondo);
+  color: var(--tinta);
+}
+.red header nav a.nav-cta {
+  background: var(--tinta) !important;
+  color: #fff !important;
+  font-weight: 600;
+}
+.red header nav a.nav-cta:hover {
+  background: #333 !important;
+}
+.red main {
+  padding-top: 0;
+}
+.red footer {
+  background: #fff;
+  color: var(--gris);
+  border-top: 1px solid var(--borde);
+  padding-block: 20px;
+}
+.red footer .k {
+  font-family: var(--archivo);
+  font-size: 20px;
+  color: var(--tinta);
+}
+.red footer .k + p,
+.red footer .pie-l {
+  font-size: 14px;
+}
+.red h1,
+.red h2,
+.red h3,
+.red .t-red {
+  font-family: var(--ui);
+  font-weight: 650;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+}
+.red h1,
+.red .t-red {
+  font-size: clamp(26px, 2.6vw, 32px);
+}
+.red .red-hero h1 {
+  font-size: clamp(28px, 3vw, 38px);
+}
+.red .t-sub,
+.red .dash-card h2,
+.red h2 {
+  font-size: 17px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+.red .pro h3 {
+  font-size: 16px;
+  font-weight: 600;
+}
+.red .eti,
+.red .dash-eti {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+}
+.red .b,
+.red .x,
+.red .mas {
+  font-family: var(--ui);
+  font-weight: 600;
+  font-size: 14px;
+  border-radius: 8px;
+}
+.red .b {
+  min-height: 38px;
+  padding: 8px 14px;
+}
+.red .b:hover {
+  background: #e83e98;
+  color: #000;
+}
+.red .b-2:hover,
+.red .b-3:hover {
+  background: var(--fondo);
+  color: var(--tinta);
+}
+.red .x:hover,
+.red .mas:hover {
+  background: var(--fondo);
+  color: var(--tinta);
+}
+.red .dash-card,
+.red .caja,
+.red .tarjeta,
+.red .filtros,
+.red .kpi,
+.red .pro > a,
+.red .postu,
+.red .admin-box,
+.red .tipo label {
+  border-radius: var(--radio);
+}
+.red .dash-card,
+.red .caja,
+.red .tarjeta,
+.red .filtros,
+.red .kpi,
+.red .pro > a {
+  box-shadow: 0 1px 2px #0000000a;
+}
+.red .pro > a {
+  transition: box-shadow 0.15s, border-color 0.15s;
+}
+.red input,
+.red select,
+.red textarea {
+  border-radius: 8px;
+  font-family: var(--ui);
+  font-size: 15px;
+}
+.red input:focus,
+.red select:focus,
+.red textarea:focus {
+  border-color: var(--p);
+  outline: 3px solid #ff4daa33;
+  outline-offset: 0;
+}
+.red .ini {
+  border-radius: 10px;
+  background: #ffe3f1;
+  color: var(--rosa-texto);
+  font-weight: 650;
+}
+.red .m,
+.red .pill {
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  padding: 3px 9px;
+}
+.red .tabs {
+  border-radius: 9px;
+  background: #efefec;
+}
+.red .tabs a,
+.red .tabs .tab-off {
+  border-radius: 7px;
+  font-weight: 500;
+}
+.red .tabs a span,
+.red .tabs .tab-off span {
+  border-radius: 999px;
+}
+.red .tabs a[aria-current] {
+  background: #fff;
+  color: var(--tinta);
+  box-shadow: 0 1px 3px #00000017;
+  font-weight: 600;
+}
+.red .tabs a[aria-current]:hover {
+  color: var(--tinta);
+}
+.red .tabs a[aria-current] span {
+  background: #ffe3f1;
+  color: var(--rosa-texto);
+}
+.red .kpi:has(a):hover {
+  transform: none;
+}
+.red .kpi-on {
+  background: #fff;
+  border-color: #ffb3d9;
+}
+.red .kpi-on .kpi-n {
+  color: var(--rosa-texto);
+}
+.red .kpi-n {
+  font-size: clamp(28px, 2.6vw, 34px);
+  font-weight: 650;
+  letter-spacing: -0.02em;
+}
+.red .kpi-t {
+  font-weight: 500;
+  color: var(--gris);
+}
+.red .kpi > * {
+  min-height: 96px;
+}
+.red .dash-alerta {
+  border-left: 4px solid var(--p);
+}
+.red .rep-nota {
+  font-size: 44px;
+  font-weight: 650;
+}
+.red .nota span {
+  border-radius: 8px;
+  font-weight: 600;
+}
+.red .como li::before {
+  border-radius: 999px;
+  font-weight: 600;
+}
+.red .grande {
+  font-weight: 600;
+}
+.red .tipo label:has(:checked) {
+  background: #fff;
+  color: var(--tinta);
+  border-color: var(--p);
+  box-shadow: 0 0 0 3px #ff4daa33;
+}
+@media (max-width: 900px) {
+  .red header nav a {
+    padding: 8px !important;
+  }
+}
+.red .nuevas {
+  border-radius: 999px;
+  background: #ffe3f1;
+  color: var(--rosa-texto);
+  font-weight: 600;
+}
+.red .est-abierto,
+.red .est-aceptada,
+.red .m-ok {
+  background: #dcf7e6;
+  color: #11683a;
+}
+.red .est-en_curso,
+.red .est-enviada {
+  background: #fdf0c8;
+  color: #7a5200;
+}
+.red .est-cerrado {
+  background: #e9e9e6;
+  color: #333;
+}
+.red .m-top {
+  background: #ffe3f1;
+  color: var(--rosa-texto);
+}
+.red .chips li {
+  border-radius: 6px;
+}
+.red .barra {
+  border-radius: 999px;
+  overflow: hidden;
+}
+.red .barra span {
+  background: var(--p);
+  border-radius: 999px;
 }
