@@ -48,141 +48,142 @@ export default async function PaginaProyecto({ params }: Props) {
   const miPostulacion = (postus ?? []).find((x) => x.profesional_id === yo);
   const elegido = p.profesional_id ? pro.get(p.profesional_id) : undefined;
 
+  const ficha: [string, React.ReactNode][] = [
+    ["Cliente", <a key="c" href={`/red/p/${cliente?.slug}`}>{cliente?.nombre}</a>],
+    ["Zona", p.zona],
+    ["Escala", p.escala],
+    ["Plazo", p.plazo],
+    ["Presupuesto", p.presupuesto],
+    ["Publicado", fecha(p.creado)],
+    ["Profesional", elegido ? <a key="e" href={`/red/p/${elegido.slug}`}>{elegido.nombre}</a> : null],
+  ];
+
   return (
     <section className="band">
-      <div className="in proyecto">
-        <p className="eti">
-          <a href="/red/proyectos">Proyectos</a> / <span className={`m est-${p.estado}`}>{estados[p.estado]}</span>
+      <div className="in">
+        <p className="miga">
+          <a href={dueno ? "/red/panel" : "/red/proyectos"}>{dueno ? "Mi panel" : "Proyectos"}</a> / Proyecto
         </p>
-        <h1 className="t-red">{p.titulo}</h1>
-        <div className="cols">
-          <div>
-            <p className="texto-largo">{p.descripcion}</p>
-            {p.busca.length > 0 && (
-              <ul className="chips">
-                {p.busca.map((e) => (
-                  <li key={e}>{e}</li>
-                ))}
-              </ul>
-            )}
-          </div>
-          <dl className="ficha">
-            <div>
-              <dt>Cliente</dt>
-              <dd>
-                <a href={`/red/p/${cliente?.slug}`}>{cliente?.nombre}</a>
-              </dd>
-            </div>
-            {[
-              ["Zona", p.zona],
-              ["Escala", p.escala],
-              ["Plazo", p.plazo],
-              ["Presupuesto", p.presupuesto],
-              ["Publicado", fecha(p.creado)],
-            ]
-              .filter(([, v]) => v)
-              .map(([k, v]) => (
-                <div key={k}>
-                  <dt>{k}</dt>
-                  <dd>{v}</dd>
-                </div>
-              ))}
-            {elegido && (
-              <div>
-                <dt>Profesional</dt>
-                <dd>
-                  <a href={`/red/p/${elegido.slug}`}>{elegido.nombre}</a>
-                </dd>
-              </div>
-            )}
-          </dl>
+        <div className="det-head">
+          <span className={`pill est-${p.estado}`}>{estados[p.estado]}</span>
+          {dueno && <span className="s">Publicado por vos</span>}
         </div>
+        <h1>{p.titulo}</h1>
 
-        {/* Lo que ve cada uno */}
-        <div className="zona-accion">
-          {!yo && p.estado === "abierto" && (
-            <p className="caja">
-              ¿Sos profesional? <a href="/red/entrar">Entrá</a> para postularte.
-            </p>
-          )}
-
-          {yo && !dueno && p.estado === "abierto" && miPerfil?.tipo !== "profesional" && (
-            <p className="caja">
-              Para postularte, <a href="/red/perfil?tipo=profesional">armá tu perfil de profesional</a>.
-            </p>
-          )}
-
-          {yo && !dueno && p.estado === "abierto" && miPerfil?.tipo === "profesional" &&
-            (miPostulacion ? (
-              <p className="caja">Ya te postulaste. Te avisamos en tu panel cuando el cliente responda.</p>
-            ) : (
-              <FormPostular proyecto={p.id} />
-            ))}
-
-          {dueno && (
-            <>
-              <h2 className="t-sub">Postulaciones ({postus?.length ?? 0})</h2>
-              {postus?.length ? (
-                <ul className="postus">
-                  {postus.map((x) => {
-                    const pr = pro.get(x.profesional_id);
-                    const rr = rep.get(x.profesional_id);
-                    return (
-                      <li key={x.id} className={`postu est-${x.estado}`}>
-                        <div className="postu-top">
-                          <a href={`/red/p/${pr?.slug}`}>
-                            <b>{pr?.nombre}</b>
-                          </a>
-                          {pr?.verificado && <span className="m m-ok">Verificado</span>}
-                          <Estrellas nota={rr?.nota ?? null} cantidad={rr?.cantidad ?? 0} />
-                          <span className="s">{rr?.proyectos ?? 0} proyectos cerrados</span>
-                        </div>
-                        <p>{x.mensaje}</p>
-                        {p.estado === "abierto" ? (
-                          <form action={aceptar}>
-                            <input type="hidden" name="postulacion" value={x.id} />
-                            <input type="hidden" name="proyecto" value={p.id} />
-                            <button className="b">Elegir a {pr?.nombre.split(" ")[0]}</button>
-                          </form>
-                        ) : (
-                          <p className="s">{x.estado === "aceptada" ? "Elegido" : "No elegido"}</p>
-                        )}
-                      </li>
-                    );
-                  })}
+        <div className="det">
+          <div className="det-main">
+            <section className="tarjeta">
+              <h2>Qué necesita</h2>
+              <p className="texto-largo">{p.descripcion}</p>
+              {p.busca.length > 0 && (
+                <ul className="chips" aria-label="Profesionales que busca">
+                  {p.busca.map((e) => (
+                    <li key={e}>{e}</li>
+                  ))}
                 </ul>
-              ) : (
-                <p className="lead">Todavía no hay postulaciones. Te llegan a tu panel.</p>
               )}
-              <div className="acciones">
-                {p.estado === "en_curso" && (
-                  <form action={cambiarEstado}>
-                    <input type="hidden" name="proyecto" value={p.id} />
-                    <button className="b" name="estado" value="cerrado">
-                      Marcar como terminado
-                    </button>
-                  </form>
-                )}
-                {(p.estado === "abierto" || p.estado === "en_curso") && (
-                  <form action={cambiarEstado}>
-                    <input type="hidden" name="proyecto" value={p.id} />
-                    <button className="b b-2" name="estado" value="cancelado">
-                      Cancelar proyecto
-                    </button>
-                  </form>
-                )}
-              </div>
-            </>
-          )}
+            </section>
 
-          {p.estado === "cerrado" && (dueno || asignado) && !miResena && (
-            dueno && elegido ? (
-              <FormResena proyecto={p.id} destinatario={elegido.id} nombre={elegido.nombre} />
-            ) : asignado ? (
-              <FormResena proyecto={p.id} destinatario={p.cliente_id} nombre={cliente?.nombre ?? "al cliente"} />
-            ) : null
-          )}
-          {p.estado === "cerrado" && miResena && <p className="caja">Ya calificaste este proyecto. Gracias.</p>}
+            {dueno && (
+              <section className="tarjeta">
+                <div className="card-top">
+                  <h2>Postulaciones ({postus?.length ?? 0})</h2>
+                  <div className="acciones">
+                    {p.estado === "en_curso" && (
+                      <form action={cambiarEstado}>
+                        <input type="hidden" name="proyecto" value={p.id} />
+                        <button className="b" name="estado" value="cerrado">
+                          Marcar como terminado
+                        </button>
+                      </form>
+                    )}
+                    {(p.estado === "abierto" || p.estado === "en_curso") && (
+                      <form action={cambiarEstado}>
+                        <input type="hidden" name="proyecto" value={p.id} />
+                        <button className="b b-3" name="estado" value="cancelado">
+                          Cancelar proyecto
+                        </button>
+                      </form>
+                    )}
+                  </div>
+                </div>
+                {postus?.length ? (
+                  <ul className="postus">
+                    {postus.map((x) => {
+                      const pr = pro.get(x.profesional_id);
+                      const rr = rep.get(x.profesional_id);
+                      return (
+                        <li key={x.id} className={`postu postu-${x.estado}`}>
+                          <div className="postu-top">
+                            <a href={`/red/p/${pr?.slug}`}>
+                              <b>{pr?.nombre}</b>
+                            </a>
+                            {pr?.verificado && <span className="m m-ok">Verificado</span>}
+                            <Estrellas nota={rr?.nota ?? null} cantidad={rr?.cantidad ?? 0} />
+                            <span className="s">{rr?.proyectos ?? 0} proyectos cerrados</span>
+                          </div>
+                          <p>{x.mensaje}</p>
+                          {p.estado === "abierto" ? (
+                            <form action={aceptar}>
+                              <input type="hidden" name="postulacion" value={x.id} />
+                              <input type="hidden" name="proyecto" value={p.id} />
+                              <button className="b">Elegir a {pr?.nombre.split(" ")[0]}</button>
+                            </form>
+                          ) : (
+                            <p className="s">{x.estado === "aceptada" ? "Elegido" : "No elegido"}</p>
+                          )}
+                        </li>
+                      );
+                    })}
+                  </ul>
+                ) : (
+                  <p className="dash-vacio">Todavía no hay postulaciones. Te avisamos en tu panel.</p>
+                )}
+              </section>
+            )}
+
+            {p.estado === "cerrado" && (dueno || asignado) && !miResena && (
+              dueno && elegido ? (
+                <FormResena proyecto={p.id} destinatario={elegido.id} nombre={elegido.nombre} />
+              ) : asignado ? (
+                <FormResena proyecto={p.id} destinatario={p.cliente_id} nombre={cliente?.nombre ?? "al cliente"} />
+              ) : null
+            )}
+            {p.estado === "cerrado" && miResena && <p className="caja">Ya calificaste este proyecto. Gracias.</p>}
+          </div>
+
+          <aside className="det-side">
+            <dl className="ficha tarjeta">
+              {ficha
+                .filter(([, v]) => v)
+                .map(([k, v]) => (
+                  <div key={k}>
+                    <dt>{k}</dt>
+                    <dd>{v}</dd>
+                  </div>
+                ))}
+            </dl>
+
+            {!yo && p.estado === "abierto" && (
+              <p className="caja">
+                ¿Sos profesional? <a href="/red/entrar">Entrá</a> para postularte.
+              </p>
+            )}
+            {yo && !dueno && p.estado === "abierto" && miPerfil?.tipo !== "profesional" && (
+              <p className="caja">
+                Para postularte, <a href="/red/perfil?tipo=profesional">armá tu perfil de profesional</a>.
+              </p>
+            )}
+            {yo &&
+              !dueno &&
+              p.estado === "abierto" &&
+              miPerfil?.tipo === "profesional" &&
+              (miPostulacion ? (
+                <p className="caja">Ya te postulaste. Te avisamos en tu panel cuando el cliente responda.</p>
+              ) : (
+                <FormPostular proyecto={p.id} />
+              ))}
+          </aside>
         </div>
       </div>
     </section>

@@ -35,100 +35,109 @@ export default async function Red({ searchParams }: { searchParams: Promise<Busq
   const filtrando = Boolean(b.q || b.esp || b.zona);
 
   return (
-    <>
-      <section className="band red-hero">
-        <div className="in">
-          <p className="eti">Pool de profesionales</p>
-          <h1>La Red</h1>
-          <p className="grande">Contá tu proyecto. Elegí a quien ya lo hizo bien.</p>
-          <p className="lead">
-            Agrónomos, abogados, directores de cultivo, instaladores y extractores, con reseñas de clientes reales.
-            Publicás lo que necesitás, te llegan postulaciones y elegís con datos.
-          </p>
-          <div className="acciones">
-            <a className="b" href="/red/publicar">
-              Publicar un proyecto
-            </a>
-            <a className="b b-2" href="/red/perfil?tipo=profesional">
-              Sumarme como profesional
-            </a>
+    <section className="band">
+      <div className="in">
+        <div className="red-hero">
+          <div>
+            <p className="eti">La Red de 12/12</p>
+            <h1>
+              Profesionales del cultivo, <em>con reputación real</em>
+            </h1>
+            <p className="lead">
+              Agrónomos, abogados, directores de cultivo, instaladores y extractores. Cada reseña viene de un proyecto
+              cerrado dentro de la red.
+            </p>
+          </div>
+          <div className="tarjeta">
+            <ol className="como">
+              <li>Publicás tu proyecto.</li>
+              <li>Los profesionales se postulan.</li>
+              <li>Comparás perfiles y reseñas, y elegís.</li>
+            </ol>
+            <div className="acciones">
+              <a className="b" href="/red/publicar">
+                Publicar un proyecto
+              </a>
+              <a className="b b-3" href="/red/perfil?tipo=profesional">
+                Sumarme como profesional
+              </a>
+            </div>
           </div>
         </div>
-      </section>
 
-      <section className="band" aria-labelledby="t-pros">
-        <div className="in">
-          <h2 id="t-pros" className="t-red">
-            Profesionales
-          </h2>
-          <form className="filtros" role="search">
-            <label>
-              Buscar
-              <input name="q" defaultValue={b.q} placeholder="Nombre, rol o tema" />
-            </label>
-            <label>
-              Especialidad
-              <select name="esp" defaultValue={b.esp ?? ""}>
-                <option value="">Todas</option>
-                {especialidades.map((e) => (
-                  <option key={e}>{e}</option>
-                ))}
-              </select>
-            </label>
-            <label>
-              Zona
-              <input name="zona" defaultValue={b.zona} placeholder="Ciudad o provincia" />
-            </label>
-            <label>
-              Ordenar por
-              <select name="orden" defaultValue={b.orden ?? "reputacion"}>
-                <option value="reputacion">Reputación</option>
-                <option value="proyectos">Proyectos cerrados</option>
-              </select>
-            </label>
-            <button className="b">Filtrar</button>
-          </form>
+        <h2 id="t-pros" className="sr">
+          Profesionales
+        </h2>
+        <form className="filtros" role="search" aria-labelledby="t-pros">
+          <label>
+            Buscar
+            <input name="q" defaultValue={b.q} placeholder="Nombre, rol o tema" />
+          </label>
+          <label>
+            Especialidad
+            <select name="esp" defaultValue={b.esp ?? ""}>
+              <option value="">Todas</option>
+              {especialidades.map((e) => (
+                <option key={e}>{e}</option>
+              ))}
+            </select>
+          </label>
+          <label>
+            Zona
+            <input name="zona" defaultValue={b.zona} placeholder="Ciudad o provincia" />
+          </label>
+          <label>
+            Ordenar por
+            <select name="orden" defaultValue={b.orden ?? "reputacion"}>
+              <option value="reputacion">Reputación</option>
+              <option value="proyectos">Proyectos cerrados</option>
+            </select>
+          </label>
+          <button className="b">Filtrar</button>
+        </form>
 
-          {lista.length ? (
+        {lista.length ? (
+          <>
+            <p className="resultados">
+              {lista.length === 1 ? "1 profesional" : `${lista.length} profesionales`}
+              {filtrando && (
+                <>
+                  {" "}
+                  · <a href="/red">Quitar filtros</a>
+                </>
+              )}
+            </p>
             <ul className="pros">
               {lista.map(({ p, r }) => (
                 <TarjetaPro key={p.id} p={p} r={r} />
               ))}
             </ul>
-          ) : (
-            <div className="vacio">
-              <p className="grande">{filtrando ? "No encontramos a nadie con esos filtros." : "La red se está armando."}</p>
-              <p>
-                {filtrando ? (
-                  <a href="/red">Ver todos</a>
-                ) : (
-                  <>
-                    ¿Sos profesional del cultivo? <a href="/red/perfil?tipo=profesional">Armá tu perfil</a> y sé de los
-                    primeros.
-                  </>
-                )}
-              </p>
-            </div>
-          )}
-        </div>
-      </section>
+          </>
+        ) : (
+          <div className="caja vacio">
+            <p className="grande">{filtrando ? "No encontramos a nadie con esos filtros." : "La red se está armando."}</p>
+            <p>
+              {filtrando ? (
+                <a href="/red">Ver todos</a>
+              ) : (
+                <>
+                  ¿Sos profesional del cultivo? <a href="/red/perfil?tipo=profesional">Armá tu perfil</a> y sé de los
+                  primeros.
+                </>
+              )}
+            </p>
+          </div>
+        )}
 
-      <section className="band reglas" aria-labelledby="t-rep">
-        <div className="in">
-          <h2 id="t-rep" className="t-red">
-            Cómo funciona la reputación
-          </h2>
-          <ol className="pasos">
-            {reglas.map((r, i) => (
-              <li key={r.titulo}>
-                <span>0{i + 1}</span>
-                <h3>{r.titulo}</h3>
-                <p>{r.texto}</p>
-              </li>
-            ))}
-          </ol>
-        </div>
-      </section>
-    </>
+        <ul className="reglas" aria-label="Cómo funciona la reputación">
+          {reglas.map((r) => (
+            <li key={r.titulo}>
+              <h3>{r.titulo}</h3>
+              <p>{r.texto}</p>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
   );
 }

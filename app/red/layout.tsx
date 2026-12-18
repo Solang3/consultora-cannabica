@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { redConectada, usuarioId } from "@/lib/supabase/server";
+import "./red.css";
 
 export const metadata: Metadata = {
   title: { default: "La Red · 12/12", template: "%s · La Red · 12/12" },
