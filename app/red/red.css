@@ -1352,3 +1352,26 @@
   background: var(--p);
   border-radius: 999px;
 }
+/* Pestañas: nunca se achican ni se pisan; en pantallas chicas se deslizan de costado. */
+.red .tabs > * {
+  flex: none;
+  white-space: nowrap;
+}
+@media (max-width: 760px) {
+  .red .tabs {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    max-width: 100%;
+  }
+  .red .tabs::-webkit-scrollbar {
+    display: none;
+  }
+  .red .card-top {
+    min-width: 0;
+  }
+  .red .card-top > .tabs {
+    width: 100%;
+  }
+}
