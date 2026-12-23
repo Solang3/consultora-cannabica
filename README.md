@@ -15,7 +15,7 @@ npm run dev
 
 | Qué | Dónde |
 | --- | --- |
-| Precios, planes, servicios, WhatsApp, Instagram | `lib/contenido.ts` |
+| Precios, planes, servicios, mail de contacto, Instagram | `lib/contenido.ts` |
 | Escena 3D: momentos, cámara, luces | `lib/sala.js` |
 | Colores y tamaños | `app/globals.css` |
 | Título y descripción para buscadores | `app/layout.tsx` |
@@ -27,7 +27,7 @@ Con dominio propio, cargá `NEXT_PUBLIC_SITE_URL` (ver `.env.example`).
 
 ## Antes de salir
 
-- Completar los datos entre corchetes y `whatsapp` en `lib/contenido.ts`. Sin número, el formulario avisa que falta.
+- El formulario de contacto abre el correo hacia `contacto.email` de `lib/contenido.ts`. Sin mail, no se muestra.
 - Con "reducir movimiento" activado, o sin WebGL, el sitio muestra una versión quieta.
 
 La tipografía es [Archivo](https://github.com/Omnibus-Type/Archivo), con licencia SIL Open Font License 1.1.

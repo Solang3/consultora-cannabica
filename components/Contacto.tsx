@@ -11,7 +11,7 @@ const opciones = [
 ];
 
 const datos = [
-  ["WhatsApp", contacto.whatsapp && contacto.whatsappTexto],
+  ["Mail", contacto.email],
   ["Instagram", contacto.instagram && `@${contacto.instagram}`],
   ["Zona de trabajo", contacto.zona],
 ].filter(([, v]) => v);
@@ -34,17 +34,12 @@ export function Contacto() {
   function enviar(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
     const datos = new FormData(e.currentTarget);
-    const texto =
-      `Hola, soy ${datos.get("nombre")}. Me interesa: ${interes}.\n\n${datos.get("mensaje")}`.trim();
-    window.open(
-      `https://wa.me/${contacto.whatsapp}?text=${encodeURIComponent(texto)}`,
-      "_blank",
-      "noopener",
-    );
-    setAviso(
-      "Abrimos WhatsApp con tu consulta escrita. Solo falta que la envíes.",
-    );
+    const asunto = `Consulta: ${interes}`;
+    const cuerpo = `Hola, soy ${datos.get("nombre")}. Me interesa: ${interes}.\n\n${datos.get("mensaje")}`.trim();
+    window.location.href = `mailto:${contacto.email}?subject=${encodeURIComponent(asunto)}&body=${encodeURIComponent(cuerpo)}`;
+    setAviso("Abrimos tu correo con la consulta escrita. Solo falta que la envíes.");
   }
+
 
   return (
     <div className="card">
@@ -60,7 +55,7 @@ export function Contacto() {
               {datos.map(([k, v], i) => (
                 <span key={k}>
                   {i > 0 && <br />}
-                  {k}: {v}
+                  {k}: {k === "Mail" ? <a href={`mailto:${v}`}>{v}</a> : v}
                 </span>
               ))}
             </b>
@@ -71,7 +66,7 @@ export function Contacto() {
           en REPROCANN y organizaciones habilitadas.
         </p>
       </div>
-      {contacto.whatsapp && (
+      {contacto.email && (
         <form onSubmit={enviar}>
           <label>
             Nombre
@@ -92,7 +87,7 @@ export function Contacto() {
             Medidas y objetivo
             <textarea name="mensaje" rows={5} required />
           </label>
-          <button className="b">Escribir por WhatsApp</button>
+          <button className="b">Enviar por mail</button>
           <p role="status">{aviso}</p>
         </form>
       )}

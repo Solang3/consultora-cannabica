@@ -1,15 +1,14 @@
 /** Todo el texto editable del sitio. Los datos entre corchetes están pendientes. */
 
 export const contacto = {
-  /** Solo números, con código de país: 5491112345678. Vacío = no se muestra el formulario. */
-  whatsapp: "5491137035708",
-  /** Cómo se muestra el número en la página. */
-  whatsappTexto: "+54 9 11 3703-5708",
+  /** Mail que recibe las consultas del formulario. Vacío = no se muestra el formulario. */
+  email: "info@docedoce.work",
   /** Sin @. Vacío = no se muestra. */
   instagram: "",
   /** Vacío = no se muestra. */
   zona: "",
 };
+
 
 /** Título de la portada. */
 export const portada = { linea1: "Prendé", linea2: "tu sala" };
@@ -187,7 +186,7 @@ export const extras: { nombre: string; precio: string }[] = [
 /** Sección Carrera: búsquedas abiertas y a dónde llegan los CV. */
 export const carrera = {
   /** Mail que recibe los CV. Vacío = el formulario avisa que falta. */
-  email: "",
+  email: "info@docedoce.work",
   frase: "Buscamos gente que cultive con datos y con paciencia.",
   texto:
     "Si querés trabajar con nosotros, mandanos tu CV aunque no veas una búsqueda que encaje justo. Lo leemos y te escribimos cuando aparezca algo para vos.",
