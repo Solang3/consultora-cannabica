@@ -138,7 +138,7 @@ export const planes: Plan[] = [
     precio: "USD 300",
     incluye: [
       "Calendario de tu ciclo",
-      "Consultas por WhatsApp durante el ciclo",
+      "Consultas por mail durante el ciclo",
       "4 videollamadas",
       "6 análisis de laboratorio",
     ],
